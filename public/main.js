@@ -115,7 +115,7 @@ plateGroup.add(outerRimMesh); // Gemini added outerRim (coloured)
 
 // CRUMBS
 const crumbGeo = new THREE.DodecahedronGeometry(0.03, 0);
-let crumbColour = 0xD9A773;
+let crumbColour = cakeFLAVOURS.strawberry.sponge;
 const crumbMat = new THREE.MeshStandardMaterial({ color: crumbColour, roughness: 0.9 });
 let crumbs = [];
 
@@ -278,13 +278,42 @@ for (let i = 0; i < 5; i++) {
 // end for loop for cake layers
 
 scene.add(cakeGroup);
-// biteChunks[9].visible = false; - test bites
+// biteChunks[0].visible = false; - test bites
 
-// Put applyCakeFlavor right here!
+// Eating/ Biting Cake Function
+let currentBite = 0;
+function takeBite() {
+  if (currentBite >= biteChunks.length) {
+    return;
+  }
+
+  biteChunks[currentBite].visible = false;
+  currentBite++;
+
+  const crumbShow = Math.round((currentBite / biteChunks.length) * crumbs.length);
+  for (let i = 0; i < crumbs.length; i++) {
+    crumbs[i].visible = i < crumbShow;
+  }
+}
+
+function resetCake(){
+  currentBite = 0; 
+
+  for(let i = 0; i < biteChunks.length; i++){
+    biteChunks[i].visible = true; 
+  }
+
+  for (let i = 0; i < crumbs.length; i++) {
+    crumbs[i].visible = false;
+  }
+}
+
+// Different Cake Flavours
 function applyCakeFlavor(flavorKey) {
   const flavor = cakeFLAVOURS[flavorKey] || cakeFLAVOURS.strawberry; // strawberry is default
 
   spongeMat.color.setHex(flavor.sponge);
+  crumbMat.color.setHex(flavor.sponge);
   creamMat.color.setHex(flavor.cream);
   frostingMat.color.setHex(flavor.frosting);
   if (flavor.berry) berryMat.color.setHex(flavor.berry);
@@ -337,9 +366,23 @@ window.addEventListener('pointermove', (e) => {
   document.body.style.cursor = hovering ? 'pointer' : 'default';
 });
 
+let downX = 0;
+let downY = 0;
+
 window.addEventListener('pointerdown', (e) => {
+  downX = e.clientX;
+  downY = e.clientY;
+
   if (checkCakeHit(e)) {
     pokeCake(-2.0); // Juicy bounce when poked/clicked
+  }
+});
+
+window.addEventListener('pointerup', (e) => {
+  const moveDist = Math.hypot(e.clientX - downX, e.clientY - downY);
+  if (moveDist < 6 && checkCakeHit(e)) {
+    console.log('Bite!');
+    takeBite();
   }
 });
 
@@ -356,7 +399,6 @@ let lastAzimuth = controls.getAzimuthalAngle();
 
 function animate(now = performance.now()) {
   requestAnimationFrame(animate);
-  controls.update();
   // testBox.rotation.y += 0.01;
 
   //JELLY PHYSICS ANIMATION, Gemini
