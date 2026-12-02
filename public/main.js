@@ -284,13 +284,26 @@ scene.add(cakeGroup);
 
 // Eating/ Biting Cake Function
 let currentBite = 0;
-function takeBite() {
-  if (currentBite >= biteChunks.length) {
-    return;
-  }
+// function takeBite() {
+//   if (currentBite >= biteChunks.length) {
+//     return;
+//   }
 
-  biteChunks[currentBite].visible = false;
-  currentBite++;
+//   biteChunks[currentBite].visible = false;
+//   currentBite++;
+
+//   const crumbShow = Math.round((currentBite / biteChunks.length) * crumbs.length);
+//   for (let i = 0; i < crumbs.length; i++) {
+//     crumbs[i].visible = i < crumbShow;
+//   }
+// }
+
+function syncCakeBite(targetBite) { // sync bite sequence for everyone, adjustment - GEMINI
+  currentBite = targetBite;
+
+  for (let i = 0; i < biteChunks.length; i++) {
+    biteChunks[i].visible = i >= currentBite;
+  }
 
   const crumbShow = Math.round((currentBite / biteChunks.length) * crumbs.length);
   for (let i = 0; i < crumbs.length; i++) {
@@ -298,11 +311,11 @@ function takeBite() {
   }
 }
 
-function resetCake(){
-  currentBite = 0; 
+function resetCake() {
+  currentBite = 0;
 
-  for(let i = 0; i < biteChunks.length; i++){
-    biteChunks[i].visible = true; 
+  for (let i = 0; i < biteChunks.length; i++) {
+    biteChunks[i].visible = true;
   }
 
   for (let i = 0; i < crumbs.length; i++) {
@@ -359,6 +372,8 @@ function checkCakeHit(event) {
   return hits.length > 0;
 }
 
+let lastCursorEmit = 0;
+
 window.addEventListener('pointermove', (e) => {
   const hovering = checkCakeHit(e);
   if (hovering && !isHoveringCake) {
@@ -366,6 +381,15 @@ window.addEventListener('pointermove', (e) => {
   }
   isHoveringCake = hovering;
   document.body.style.cursor = hovering ? 'pointer' : 'default';
+  // Inside your existing pointermove listener:
+  const now = performance.now();
+  if (now - lastCursorEmit > 40) {
+    lastCursorEmit = now;
+    socket.emit('cursorMove', {
+      x: e.clientX / window.innerWidth,
+      y: e.clientY / window.innerHeight
+    });
+  }
 });
 
 let downX = 0;
@@ -380,11 +404,37 @@ window.addEventListener('pointerdown', (e) => {
   }
 });
 
+// window.addEventListener('pointerup', (e) => {
+//   const moveDist = Math.hypot(e.clientX - downX, e.clientY - downY);
+//   if (moveDist < 6 && checkCakeHit(e)) {
+//     console.log('Bite!');
+//     takeBite();
+//   }
+// });
+
+let biteTimestamps = [];
+let slowDownTimer = null;
+const slowDownMsg = document.getElementById('slowDownMsg');
+
 window.addEventListener('pointerup', (e) => {
   const moveDist = Math.hypot(e.clientX - downX, e.clientY - downY);
   if (moveDist < 6 && checkCakeHit(e)) {
-    console.log('Bite!');
-    takeBite();
+    const now = performance.now();
+
+    // Keep only bites that happened within the last 1.5 seconds
+    biteTimestamps = biteTimestamps.filter((time) => now - time < 1500);
+    biteTimestamps.push(now);
+
+    // Show non-blocking warning on 3rd+ rapid bite
+    if (biteTimestamps.length >= 3) {
+      slowDownMsg.classList.add('visible');
+      clearTimeout(slowDownTimer);
+      slowDownTimer = setTimeout(() => {
+        slowDownMsg.classList.remove('visible');
+      }, 800);
+    }
+
+    socket.emit('takeBite');
   }
 });
 
@@ -443,8 +493,8 @@ animate();
 // menu buttons 
 
 document.getElementById('reset').addEventListener('click', () => {
-  resetCake();
-  pokeCake(-1.5);
+  const activeFlavor = document.querySelector('.flavourBTN.active')?.dataset.flavour || 'strawberry';
+  socket.emit('changeFlavour', { flavour: activeFlavor });
 });
 
 // Gemini Credit
@@ -459,16 +509,7 @@ const flavourButtons = document.getElementsByClassName('flavourBTN');
 
 for (let i = 0; i < flavourButtons.length; i++) {
   flavourButtons[i].addEventListener('click', () => {
-    applyCakeFlavor(flavourButtons[i].dataset.flavour);
-    resetCake(); // clicking on a flavour also resets the cake
-
-    // 1. Wipe 'active' off EVERY button (0, 1, 2)
-    for (let j = 0; j < flavourButtons.length; j++) {
-      flavourButtons[j].classList.remove('active');
-    }
-
-    // 2. Turn 'active' ON for ONLY the clicked button (i)
-    flavourButtons[i].classList.add('active');
+    socket.emit('changeFlavour', { flavour: flavourButtons[i].dataset.flavour });
   });
 }
 
@@ -478,5 +519,76 @@ document.addEventListener('click', (event) => {
     flavorOptions.classList.add('hidden');
   }
 });
-//menu buttons ends 
+//menu buttons ENDS
 
+//highlight the same flavour button for everyone - GEMINI
+function highlightFlavourButton(flavorKey) {
+  for (let j = 0; j < flavourButtons.length; j++) {
+    flavourButtons[j].classList.toggle('active', flavourButtons[j].dataset.flavour === flavorKey);
+  }
+}
+
+// socket Listeners - GEMINI
+const logContainer = document.getElementById('logContainer');
+const eaterCountText = document.querySelector('#eaterCount p');
+const cursorsLayer = document.getElementById('cursorsLayer');
+const remoteCursors = new Map();
+
+// 1 & 2 & 4. Fading activity logs
+socket.on('logEntry', (message) => {
+  const entry = document.createElement('p');
+  entry.className = 'log-entry';
+  entry.textContent = message;
+  logContainer.appendChild(entry);
+
+  requestAnimationFrame(() => entry.classList.add('fade-out'));
+  setTimeout(() => entry.remove(), 3100);
+});
+
+// 3. Active cake eater count
+socket.on('playerCount', (count) => {
+  eaterCountText.textContent = `${count} active cake ${count === 1 ? 'eater' : 'eaters'}`;
+});
+
+// 5. Initial sync for late joiners
+socket.on('initState', ({ currentFlavour, currentBite: serverBite }) => {
+  applyCakeFlavor(currentFlavour);
+  highlightFlavourButton(currentFlavour);
+  syncCakeBite(serverBite);
+});
+
+// 5. Shared bite progression
+socket.on('cakeBitten', ({ currentBite: serverBite }) => {
+  syncCakeBite(serverBite);
+  pokeCake(-2.0);
+});
+
+// 2 & 5. Shared flavor change / reset
+socket.on('cakeReset', ({ currentFlavour }) => {
+  applyCakeFlavor(currentFlavour);
+  highlightFlavourButton(currentFlavour);
+  resetCake();
+  pokeCake(-1.5);
+});
+
+// 7. Shared remote cursors
+socket.on('remoteCursor', ({ id, name, x, y }) => {
+  let cursorEl = remoteCursors.get(id);
+  if (!cursorEl) {
+    cursorEl = document.createElement('div');
+    cursorEl.className = 'remote-cursor';
+    cursorEl.innerHTML = `<span class="cursor-dot">•</span> <span class="cursor-name">${name}</span>`;
+    cursorsLayer.appendChild(cursorEl);
+    remoteCursors.set(id, cursorEl);
+  }
+  cursorEl.style.left = `${x * window.innerWidth}px`;
+  cursorEl.style.top = `${y * window.innerHeight}px`;
+});
+
+socket.on('cursorRemove', (id) => {
+  const cursorEl = remoteCursors.get(id);
+  if (cursorEl) {
+    cursorEl.remove();
+    remoteCursors.delete(id);
+  }
+});

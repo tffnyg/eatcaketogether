@@ -210,3 +210,14 @@ button:hover{
     transform: translate(-50%, -50%);
     pointer-events: none;;
 }
+
+/* slow down message -GEMINI */
+#slowDownMsg {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+#slowDownMsg.visible {
+  opacity: 1;
+}
