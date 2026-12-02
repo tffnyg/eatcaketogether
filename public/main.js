@@ -436,3 +436,42 @@ function animate(now = performance.now()) {
 animate();
 
 // ThreeJS setup, credit: Gemini END
+
+// ----------------------------------------------THREE JS SECTION, END -------------------------------------------
+
+document.getElementById('reset').addEventListener('click', () => {
+  resetCake();
+  pokeCake(-1.5);
+});
+
+// Gemini Credit
+const cakeTypeBtn = document.getElementById('cakeType');
+const flavorOptions = document.getElementById('flavours');
+
+cakeTypeBtn.addEventListener('click', () => {
+  flavorOptions.classList.toggle('hidden');
+});
+
+const flavourButtons = document.getElementsByClassName('flavourBTN');
+
+for (let i = 0; i < flavourButtons.length; i++) {
+  flavourButtons[i].addEventListener('click', () => {
+    applyCakeFlavor(flavourButtons[i].dataset.flavour);
+    resetCake(); // clicking on a flavour also resets the cake
+
+    // 1. Wipe 'active' off EVERY button (0, 1, 2)
+    for (let j = 0; j < flavourButtons.length; j++) {
+      flavourButtons[j].classList.remove('active');
+    }
+
+    // 2. Turn 'active' ON for ONLY the clicked button (i)
+    flavourButtons[i].classList.add('active');
+  });
+}
+
+// Close menu only when clicking outside both the menu and the trigger button
+document.addEventListener('click', (event) => {
+  if (!flavorOptions.contains(event.target) && !cakeTypeBtn.contains(event.target)) {
+    flavorOptions.classList.add('hidden');
+  }
+});

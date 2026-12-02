@@ -115,6 +115,10 @@ button {
     margin-right: 50px;
 }
 
+button:hover{
+    background-color: #C9B38F;
+}
+
 #reset {
     padding: 5px;
     position: absolute;
@@ -123,3 +127,38 @@ button {
     margin-left: 2em;
     z-index: 10;
 }
+
+/* gemini credit  */
+.flavour-dropdown { 
+  position: absolute;
+  top: 85%;
+  right: 80px; /* Lines up right under #cakeType */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #FFFDF8;
+  border: 1px solid #3C2218;
+  border-radius: 10px;
+  padding: 8px;
+  z-index: 12;
+}
+
+.flavour-dropdown.hidden {
+  display: none;
+}
+
+.flavourBTN {
+  margin-right: 0;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.flavourBTN.active {
+  background: #D1A9A9;
+  /*border-color: #3C2218; */
+  font-weight: bold;
+}
+/* gemini credit */
