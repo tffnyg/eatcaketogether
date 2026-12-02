@@ -1,3 +1,5 @@
+const socket = io(); // sockets connection
+
 // ThreeJS setup, credit: Gemini 
 import * as THREE from 'three';
 
@@ -438,6 +440,7 @@ animate();
 // ThreeJS setup, credit: Gemini END
 
 // ----------------------------------------------THREE JS SECTION, END -------------------------------------------
+// menu buttons 
 
 document.getElementById('reset').addEventListener('click', () => {
   resetCake();
@@ -475,3 +478,5 @@ document.addEventListener('click', (event) => {
     flavorOptions.classList.add('hidden');
   }
 });
+//menu buttons ends 
+
