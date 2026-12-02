@@ -25,16 +25,59 @@ app.get('/about', (request, response) => {
 // });
 
 // mathura's code above ^
+let currentFlavour = 'strawberry';
+let currentBite = 0; 
+const MAX_BITES = 13; 
+let userCounter = 0; 
+const activeUsers = new Map();  // maps users into a table dataset
 
-// Socket.io connection test
+const joinPrompts = ['is feeling peckish', 'wants cake', 'has sat at the table'];
+
+// Socket.io connection 
 io.on('connection', (socket) => {
-    console.log('a cake eater connected:', socket.id);
+    console.log('a cake eater connected:', socket.id); // terminal
+
+    //online user counter
+    userCounter++;
+    const userName = 'user ' + userCounter;
+    activeUsers.set(socket.id, {name: userName});
+    socket.emit('initState', {currentFlavour, currentBite});
+    io.emit('playerCount', activeUsers.size);
+    const prompt = (joinPrompts[Math.floor(Math.random() * joinPrompts.length)]);
+        io.emit('logEntry', userName + ' ' + prompt);
+    
+    //broadcast bite sequence 
+    socket.on('takeBite', () =>{
+        if (currentBite < MAX_BITES){
+            currentBite++;
+            io.emit('cakeBitten', {currentBite});
+        }
+    });
+    
+    //change flavour for everyone
+    socket.on('changeFlavour', ({flavour})=>{
+        currentFlavour = flavour;
+        currentBite = 0; 
+        io.emit('cakeReset', {currentFlavour, currentBite});
+        io.emit('logEntry', userName + ' got a new slice of cake!');
+    })
+
+    //cursor coordinates
+    socket.on('cursorMove', ({x, y})=> {
+        socket.broadcast.emit('remoteCursor', {id: socket.id, name: userName, x, y});
+    })
 
     socket.on('disconnect', () => {
         console.log('a cake eater left:', socket.id);
+        activeUsers.delete(socket.id);
+        io.emit('playerCount', activeUsers.size);
+        io.emit('cursorRemove', socket.id);
     });
 });
 
 server.listen(3000, () => {
     console.log("app is listening at localhost:3000");
 });
+
+//Pass A, Mulitplayer State 
+
