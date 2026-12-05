@@ -141,11 +141,15 @@ button:hover{
     z-index: 10;
 }
 
+#cakeType.open{
+    background-color:#3C2218;
+}
+
 /* gemini credit  */
 .flavour-dropdown { 
   position: absolute;
   top: 85%;
-  right: 80px; /* Lines up right under #cakeType */
+  right: 60px; 
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -167,13 +171,22 @@ button:hover{
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
+  max-width: 255px;
+  min-width: 255px;
 }
 
 .flavourBTN.active {
   background: #D1A9A9;
-  /*border-color: #3C2218; */
   font-weight: bold;
+  max-width: 255px;
+  min-width: 255px;
 }
+
+.flavour-dropdown img {
+    max-height: 6em;
+    max-width: 6em;
+    vertical-align: middle;
+}   
 /* gemini credit */
 
 /* log entry content styling */

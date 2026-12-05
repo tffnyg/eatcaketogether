@@ -423,12 +423,12 @@ window.addEventListener('pointerup', (e) => {
   if (moveDist < 6 && checkCakeHit(e)) {
     const now = performance.now();
 
-    // Keep only bites that happened within the last 1 second
-    biteTimestamps = biteTimestamps.filter((time) => now - time < 1000);
+    // Keep only bites that happened within the last 0.7 second
+    biteTimestamps = biteTimestamps.filter((time) => now - time < 700);
     biteTimestamps.push(now);
 
-    // Show warning on 3rd+ rapid bite
-    if (biteTimestamps.length >= 3) {
+    // Show warning on 4th rapid bite
+    if (biteTimestamps.length >= 4) {
 
       if (!slowDownMsg.classList.contains('visible')) { //is there already an active message? 
         slowDownMsg.textContent = SDMessages[sdIndex];
@@ -512,6 +512,7 @@ const flavorOptions = document.getElementById('flavours');
 
 cakeTypeBtn.addEventListener('click', () => {
   flavorOptions.classList.toggle('hidden');
+  cakeTypeBtn.classList.toggle('open');
 });
 
 const flavourButtons = document.getElementsByClassName('flavourBTN');
@@ -526,6 +527,7 @@ for (let i = 0; i < flavourButtons.length; i++) {
 document.addEventListener('click', (event) => {
   if (!flavorOptions.contains(event.target) && !cakeTypeBtn.contains(event.target)) {
     flavorOptions.classList.add('hidden');
+    cakeTypeBtn.classList.remove('open');
   }
 });
 //menu buttons ENDS
