@@ -414,6 +414,8 @@ window.addEventListener('pointerdown', (e) => {
 
 let biteTimestamps = [];
 let slowDownTimer = null;
+let SDMessages = ["woah slow down!", "wow, you must really love cake"];
+let sdIndex = 0;
 const slowDownMsg = document.getElementById('slowDownMsg');
 
 window.addEventListener('pointerup', (e) => {
@@ -421,19 +423,26 @@ window.addEventListener('pointerup', (e) => {
   if (moveDist < 6 && checkCakeHit(e)) {
     const now = performance.now();
 
-    // Keep only bites that happened within the last 1.5 seconds
-    biteTimestamps = biteTimestamps.filter((time) => now - time < 1500);
+    // Keep only bites that happened within the last 1 second
+    biteTimestamps = biteTimestamps.filter((time) => now - time < 1000);
     biteTimestamps.push(now);
 
-    // Show non-blocking warning on 3rd+ rapid bite
+    // Show warning on 3rd+ rapid bite
     if (biteTimestamps.length >= 3) {
+
+      if (!slowDownMsg.classList.contains('visible')) { //is there already an active message? 
+        slowDownMsg.textContent = SDMessages[sdIndex];
+        sdIndex++;
+        if (sdIndex >= SDMessages.length) {
+          sdIndex = 0;
+        }
+      }
       slowDownMsg.classList.add('visible');
       clearTimeout(slowDownTimer);
       slowDownTimer = setTimeout(() => {
         slowDownMsg.classList.remove('visible');
-      }, 800);
+      }, 900); //warning message timeout
     }
-
     socket.emit('takeBite');
   }
 });
@@ -530,7 +539,7 @@ function highlightFlavourButton(flavorKey) {
 
 // socket Listeners - GEMINI
 const logContainer = document.getElementById('logContainer');
-const eaterCountText = document.querySelector('#eaterCount p');
+const eaterCountCont = document.getElementById('eaterCount');
 const cursorsLayer = document.getElementById('cursorsLayer');
 const remoteCursors = new Map();
 
@@ -547,7 +556,15 @@ socket.on('logEntry', (message) => {
 
 // 3. Active cake eater count
 socket.on('playerCount', (count) => {
-  eaterCountText.textContent = `${count} active cake ${count === 1 ? 'eater' : 'eaters'}`;
+  eaterCountCont.innerHTML = ''; //wipe forks clean 
+  // eaterCountText.textContent = `${count} active cake ${count === 1 ? 'eater' : 'eaters'}`;
+for (let i = 0; i < count; i++){
+  const forkI = document.createElement('img'); 
+  forkI.src = '/images/forkICON.png';
+  forkI.alt = 'cake eater';
+  forkI.classList.add('fork');
+  eaterCountCont.appendChild(forkI);
+}
 });
 
 // 5. Initial sync for late joiners
