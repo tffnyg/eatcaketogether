@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eat cake together</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eat cake together</title>
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
 
-    <script type="importmap">
+  <script type="importmap">
     {
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -15,57 +16,65 @@
       }
     }
     </script>
+    
+  <!-- google font links -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@100..900&display=swap"
+    rel="stylesheet">
+
 </head>
 
 <body>
-  
-  <div class="topbar">
-  <h1>eat cake together</h1>
-  <button class="buttons" id="info"> info </button>
-  <button class="buttons" id="audio">🎵</button>
-  <button class="buttons" id="cakeType">🍰</button>
 
-  <div id="flavours" class="flavour-dropdown hidden">
-    <button class="flavourBTN active" data-flavour="strawberry">strawberry shortcake🍓</button>
-    <button class="flavourBTN" data-flavour="chocolate">classic chocolate 🍫</button>
-    <button class="flavourBTN" data-flavour="pistachio">raspberry pistachio 🌿</button>
-  </div>
+  <div class="topbar">
+    <h1>eat cake together</h1>
+    <button class="buttons" id="info"> info </button>
+    <button class="buttons" id="audio">🎵</button>
+    <button class="buttons" id="cakeType">🍰</button>
+
+    <div id="flavours" class="flavour-dropdown hidden">
+      <button class="flavourBTN active" data-flavour="strawberry">strawberry shortcake🍓</button>
+      <button class="flavourBTN" data-flavour="chocolate">classic chocolate 🍫</button>
+      <button class="flavourBTN" data-flavour="pistachio">raspberry pistachio 🌿</button>
+    </div>
   </div>
 
   <button id="reset"> reset</button>
 
-    <div class="backgroundC">
-        <!-- <div id="colour1"></div> -->
-        <div id="colour2"></div>
-        <div id="colour3"></div>
-        <div id="colour4"></div>
-    </div>
-    
-    <div id="ThreeJSCanvas"></div>
+  <div class="backgroundC">
+    <!-- <div id="colour1"></div> -->
+    <div id="colour2"></div>
+    <div id="colour3"></div>
+    <div id="colour4"></div>
+  </div>
 
-    <!-- grain code from https://lovecss.com/css-noise-generator, film grain -->
-    <div class="grain-overlay"></div>
+  <div id="ThreeJSCanvas"></div>
 
-    <div id = "logContainer">
-      <!---<p>test log entry</p>--->
-    </div>
+  <!-- grain code from https://lovecss.com/css-noise-generator, film grain -->
+  <div class="grain-overlay"></div>
 
-    <div id = "eaterCount"> 
-      <p>1 active cake eater</p>
-    </div>
+  <div id="logContainer">
+    <!---<p>test log entry</p>--->
+  </div>
 
-    <div id="slowDownMsg" class="hidden">woah slow down!</div>
+  <div id="eaterCount">
+    <p>1 active cake eater</p>
+  </div>
 
-    <div id="cursorsLayer"></div>
+  <div id="slowDownMsg" class="hidden">woah slow down!</div>
 
-    <!--------------------- SCRIPT JS LINKS  --------------------------->
-    <!--------------------- SCRIPT JS LINKS  --------------------------->
-    <script src="/socket.io/socket.io.js"></script>
+  <div id="cursorsLayer"></div>
 
-    <!-- threeJs link -->
-    <script type="module" src="main.js"></script>
+  <!--------------------- SCRIPT JS LINKS  --------------------------->
+  <!--------------------- SCRIPT JS LINKS  --------------------------->
+  <script src="/socket.io/socket.io.js"></script>
 
-    <!-- regular js
+  <!-- threeJs link -->
+  <script type="module" src="main.js"></script>
+
+  <!-- regular js
     <script src="app.js"></script> -->
 </body>
+
 </html>
