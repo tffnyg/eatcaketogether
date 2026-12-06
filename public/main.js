@@ -344,7 +344,7 @@ function applyCakeFlavor(flavorKey) {
 // Optional 1-line test (delete or comment out after testing):
 applyCakeFlavor('strawberry');
 
-// ----- CAKE END ----------------------------------------------------
+// ----- CAKE BUILD END ----------------------------------------------------
 
 // ----- JELLY WOBBLE PHYSICS (s3-7), Gemini ----------------------------------
 let wobblePos = 0;      // Current vertical stretch/squash offset
@@ -418,17 +418,21 @@ let SDMessages = ["woah slow down!", "wow, you must really love cake"];
 let sdIndex = 0;
 const slowDownMsg = document.getElementById('slowDownMsg');
 
-window.addEventListener('pointerup', (e) => {
+window.addEventListener('pointerup', (e) => { // bite progression
   const moveDist = Math.hypot(e.clientX - downX, e.clientY - downY);
+  if (e.target !== renderer.domElement) { // prevents bite progression if info menu or other menus are clicked! 
+    return;
+  };
+
   if (moveDist < 6 && checkCakeHit(e)) {
     const now = performance.now();
 
-    // Keep only bites that happened within the last 0.7 second
-    biteTimestamps = biteTimestamps.filter((time) => now - time < 700);
+    // Keep only bites that happened within the last 1 second
+    biteTimestamps = biteTimestamps.filter((time) => now - time < 1000);
     biteTimestamps.push(now);
 
     // Show warning on 4th rapid bite
-    if (biteTimestamps.length >= 4) {
+    if (biteTimestamps.length >= 3) {
 
       if (!slowDownMsg.classList.contains('visible')) { //is there already an active message? 
         slowDownMsg.textContent = SDMessages[sdIndex];
@@ -506,14 +510,24 @@ document.getElementById('reset').addEventListener('click', () => {
   socket.emit('changeFlavour', { flavour: activeFlavor });
 });
 
-// Gemini Credit
+// Gemini Credit - top menu toggle flavours/ guidance for info box 
 const cakeTypeBtn = document.getElementById('cakeType');
 const flavorOptions = document.getElementById('flavours');
+
+const infoBtn = document.getElementById('info');
+const infoContent = document.getElementById('infoBox');
+const closeInfoBtn = document.getElementById('closeInfo');
 
 cakeTypeBtn.addEventListener('click', () => {
   flavorOptions.classList.toggle('hidden');
   cakeTypeBtn.classList.toggle('open');
 });
+
+infoBtn.addEventListener('click', (e) => { //info button
+  e.stopPropagation(); //prevents child elements to trigger
+  infoContent.classList.toggle('hidden');
+  infoBtn.classList.toggle('open', !infoContent.classList.contains('hidden'));
+})
 
 const flavourButtons = document.getElementsByClassName('flavourBTN');
 
@@ -530,6 +544,20 @@ document.addEventListener('click', (event) => {
     cakeTypeBtn.classList.remove('open');
   }
 });
+
+document.addEventListener('click', (event) => {
+  if (!infoBtn.contains(event.target) && !infoContent.contains(event.target)) {
+    infoContent.classList.add('hidden');
+    infoBtn.classList.remove('open');
+  }
+});
+
+document.addEventListener('click', () => {
+  infoContent.classList.add('hidden');
+  infoBtn.classList.remove('open');
+})
+
+
 //menu buttons ENDS
 
 //highlight the same flavour button for everyone - GEMINI
@@ -553,20 +581,20 @@ socket.on('logEntry', (message) => {
   logContainer.appendChild(entry);
 
   requestAnimationFrame(() => entry.classList.add('fade-out'));
-  setTimeout(() => entry.remove(), 3100);
+  setTimeout(() => entry.remove(), 3500);
 });
 
 // 3. Active cake eater count
 socket.on('playerCount', (count) => {
   eaterCountCont.innerHTML = ''; //wipe forks clean 
   // eaterCountText.textContent = `${count} active cake ${count === 1 ? 'eater' : 'eaters'}`;
-for (let i = 0; i < count; i++){
-  const forkI = document.createElement('img'); 
-  forkI.src = '/images/forkICON.png';
-  forkI.alt = 'cake eater';
-  forkI.classList.add('fork');
-  eaterCountCont.appendChild(forkI);
-}
+  for (let i = 0; i < count; i++) {
+    const forkI = document.createElement('img');
+    forkI.src = '/images/forkICON.png';
+    forkI.alt = 'cake eater';
+    forkI.classList.add('fork');
+    eaterCountCont.appendChild(forkI);
+  }
 });
 
 // 5. Initial sync for late joiners

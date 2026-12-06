@@ -17,7 +17,7 @@
       }
     }
     </script>
-    
+
   <!-- google font links -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,10 +35,28 @@
     <button class="buttons" id="cakeType">🍰</button>
 
     <div id="flavours" class="flavour-dropdown hidden">
-      <button class="flavourBTN active" data-flavour="strawberry"><img src="/images/strawberryICON.png" alt=""> strawberry shortcake</button>
-      <button class="flavourBTN" data-flavour="chocolate"><img src="/images/chocolateICON.png" alt=""> classic chocolate </button>
-      <button class="flavourBTN" data-flavour="pistachio"><img src="/images/pistachioICON.png" alt=""> raspberry pistachio </button>
+      <button class="flavourBTN active" data-flavour="strawberry"><img src="/images/strawberryICON.png" alt="">
+        strawberry shortcake</button>
+      <button class="flavourBTN" data-flavour="chocolate"><img src="/images/chocolateICON.png" alt=""> classic chocolate
+      </button>
+      <button class="flavourBTN" data-flavour="pistachio"><img src="/images/pistachioICON.png" alt=""> raspberry
+        pistachio </button>
     </div>
+  </div>
+
+  <div id="infoBox" class="hidden">
+    <p>a simple but sweet experience. made with love (for cake) and ima connections lab</p>
+    <p style="text-align:right; padding-right:12px"><i>tiffany s.</i></p>
+
+    <p><strong>controls</strong></p>
+    <p>click to eat a bite of cake, drag to orbit.</p>
+    <p><strong>cake inspo/credits</strong></p>
+    <ul>
+      <li>strawberry cake - from memory</li>
+      <li>chocolate cake - <a href="https://www.youtube.com/watch?v=Oz3jorq9QKY">claire saffitz</a></li>
+      <li>raspberry pistachio - <a href="https://www.youtube.com/watch?v=ca91nxIRRyU">teak & thyme</a></li>
+    </ul>
+    <button id="closeInfo" aria-label="Close">x</button>
   </div>
 
   <button id="reset">get new slice</button>
@@ -60,7 +78,7 @@
   </div>
 
   <div id="eaterCount">
-   <img class="fork" src="/images/forkICON.png" alt="cake eater">
+    <img class="fork" src="/images/forkICON.png" alt="cake eater">
   </div>
 
   <div id="slowDownMsg" class="hidden"></div>
