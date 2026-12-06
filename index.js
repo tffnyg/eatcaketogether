@@ -36,12 +36,14 @@ const joinPrompts = ['is feeling peckish', 'wants cake', 'has sat at the table']
 // Socket.io connection 
 io.on('connection', (socket) => {
     console.log('a cake eater connected:', socket.id); // terminal
+    //cake counter
+    checkDailyReset();
 
     //online user counter
     userCounter++;
     const userName = 'user ' + userCounter;
     activeUsers.set(socket.id, {name: userName});
-    socket.emit('initState', {currentFlavour, currentBite});
+    socket.emit('initState', {currentFlavour, currentBite, cakesEatenToday});
     io.emit('playerCount', activeUsers.size);
     const prompt = (joinPrompts[Math.floor(Math.random() * joinPrompts.length)]);
         io.emit('logEntry', userName + ' ' + prompt);
@@ -51,6 +53,13 @@ io.on('connection', (socket) => {
         if (currentBite < MAX_BITES){
             currentBite++;
             io.emit('cakeBitten', {currentBite});
+
+            //cake counter -- full cake eaten 
+            if(currentBite === MAX_BITES){
+                checkDailyReset();
+                cakesEatenToday++;
+                io.emit('cakesTodayUpdate', cakesEatenToday); 
+            }
         }
     });
     
@@ -86,5 +95,22 @@ const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
     console.log(`app is listening at port ${PORT}`);
 });
+
+// --------------------Cakes Eaten Today Counter 
+
+function getTodayString(){
+  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+} 
+
+let cakesEatenToday = 0;
+let lastResetDate = getTodayString();
+
+function checkDailyReset() {
+let today = getTodayString();
+  if (lastResetDate !== today){
+    cakesEatenToday = 0; 
+    lastResetDate = today;
+  }
+};
 
 

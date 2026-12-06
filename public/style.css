@@ -3,7 +3,6 @@ body {
     overflow: hidden;
     font-family: "Outfit", sans-serif;
     font-weight: 300;
-
 }
 
 .backgroundC {
@@ -245,7 +244,7 @@ button:hover {
 
 /* Gemini Fix */
 #logContainer p,
-#logContainer div { 
+#logContainer div {
     margin: 0;
     line-height: 1.3;
 }
@@ -338,4 +337,23 @@ li {
     font-size: 0.85em;
     font-weight: 400;
     color: #6E554B;
+}
+
+.cakeCounter {
+    position: fixed;
+    bottom: 80px;
+    margin-left: 2em;
+    font-weight: 400;
+    line-height: 0.5;
+    z-index: 5;
+}
+
+#cakeLine {
+    font-size: 1.5em;
+}
+
+#cakesTodayCount {
+    font-weight: 600;
+    font-family: "Fredoka", sans-serif;
+    color: #45352F;
 }

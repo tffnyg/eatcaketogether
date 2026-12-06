@@ -572,6 +572,7 @@ const logContainer = document.getElementById('logContainer');
 const eaterCountCont = document.getElementById('eaterCount');
 const cursorsLayer = document.getElementById('cursorsLayer');
 const remoteCursors = new Map();
+const cakesEatenTodayNUM = document.getElementById('cakesTodayCount');
 
 // 1 & 2 & 4. Fading activity logs
 socket.on('logEntry', (message) => {
@@ -599,10 +600,16 @@ socket.on('playerCount', (count) => {
 });
 
 // 5. Initial sync for late joiners
-socket.on('initState', ({ currentFlavour, currentBite: serverBite }) => {
+socket.on('initState', ({ currentFlavour, currentBite: serverBite, cakesEatenToday }) => {
   applyCakeFlavor(currentFlavour);
   highlightFlavourButton(currentFlavour);
   syncCakeBite(serverBite);
+  cakesEatenTodayNUM.textContent = cakesEatenToday;
+});
+
+//Cake Count Update 
+socket.on('cakesTodayUpdate', (count) => {
+  cakesEatenTodayNUM.textContent = count;
 });
 
 // 5. Shared bite progression
@@ -640,3 +647,4 @@ socket.on('cursorRemove', (id) => {
     remoteCursors.delete(id);
   }
 });
+
