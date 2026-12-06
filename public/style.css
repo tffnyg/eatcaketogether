@@ -310,7 +310,7 @@ li {
 
 #infoBox {
     position: absolute;
-    top: 11.9%;
+    top: 85%;
     right: 220px;
     background: #FFFDF8;
     border: 1px solid #3C2218;
@@ -318,6 +318,7 @@ li {
     padding: 30px;
     z-index: 12;
     max-width: 280px;
+    width: max-content;
 }
 
 #closeInfo {
