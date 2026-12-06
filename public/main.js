@@ -432,7 +432,7 @@ window.addEventListener('pointerup', (e) => { // bite progression
     biteTimestamps.push(now);
 
     // Show warning on 4th rapid bite
-    if (biteTimestamps.length >= 3) {
+    if (biteTimestamps.length >= 4) {
 
       if (!slowDownMsg.classList.contains('visible')) { //is there already an active message? 
         slowDownMsg.textContent = SDMessages[sdIndex];
@@ -581,6 +581,7 @@ socket.on('logEntry', (message) => {
   logContainer.appendChild(entry);
 
   requestAnimationFrame(() => entry.classList.add('fade-out'));
+  setTimeout(() => entry.classList.add('fade-out'), 20); // check for entry logs 20ms timeout
   setTimeout(() => entry.remove(), 3500);
 });
 
