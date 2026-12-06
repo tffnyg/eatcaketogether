@@ -625,7 +625,7 @@ socket.on('remoteCursor', ({ id, name, x, y }) => {
   if (!cursorEl) {
     cursorEl = document.createElement('div');
     cursorEl.className = 'remote-cursor';
-    cursorEl.innerHTML = `<span class="cursor-dot">•</span> <span class="cursor-name">${name}</span>`;
+    cursorEl.innerHTML = `<img src="/images/forkICON.png" class="cursor-fork"></img> <span class="cursor-name">${name}</span>`;
     cursorsLayer.appendChild(cursorEl);
     remoteCursors.set(id, cursorEl);
   }

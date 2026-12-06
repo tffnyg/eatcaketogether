@@ -324,3 +324,17 @@ li {
     background: none;
     padding: 3px;
 }
+
+.cursor-fork {
+    width: 2em;
+    height: 2em;
+    max-width: 2em;
+    max-height: 2em;
+    vertical-align: middle;
+}
+
+.cursor-name {
+    font-size: 0.85em;
+    font-weight: 400;
+    color: #6E554B;
+}
