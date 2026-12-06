@@ -414,7 +414,7 @@ window.addEventListener('pointerdown', (e) => {
 
 let biteTimestamps = [];
 let slowDownTimer = null;
-let SDMessages = ["woah slow down!", "wow, you must really love cake"];
+let SDMessages = ["woah slow down!", "wow, you must really love cake", "yummy things in moderation now"];
 let sdIndex = 0;
 const slowDownMsg = document.getElementById('slowDownMsg');
 
