@@ -27,14 +27,14 @@
 </head>
 
 <body>
-<div id="entryOverlay">
-  <div class="entryCard">
-    <h2>eat cake together</h2>
-    <input id="UserNameInput" type="text" maxlength="16" placeholder="name (max 16 char.)" autocomplete="off">
-    <button id="submitName">fork's ready!</button>
-    <img id="entryICON" src="images/strawberryICON.png" alt="">
+  <div id="entryOverlay">
+    <div class="entryCard">
+      <h2>eat cake together</h2>
+      <input id="UserNameInput" type="text" maxlength="16" placeholder="name (max 16 char.)" autocomplete="off">
+      <button id="submitName">fork's ready!</button>
+      <img id="entryICON" src="images/strawberryICON.png" alt="">
+    </div>
   </div>
-</div>
 
   <div class="topbar">
 
@@ -60,25 +60,41 @@
       <p style="text-align:right; padding-right:12px"><i>tiffany s.</i></p>
 
       <p class="infoBoxH">controls</p>
-      <p>click to eat a bite of cake, drag to orbit. jiggle physics for fun!</p>
-      <p>cake counter resets everyday at midnight EST (New York/Toronto) time.</p>
+      <p><strong>click</strong> to eat a bite of cake, <strong>drag</strong> to orbit. jiggle physics for fun!</p>
+      <p>cake counter resets everyday at midnight EST (New York/Toronto) time or however long the server is hosted for; whichever comes first.</p>
       <br>
-      <p class="infoBoxH">cake inspo/credits</p>
-      <ul>
-        <li>strawberry cake - from memory</li>
-        <li>chocolate cake - <a href="https://www.youtube.com/watch?v=Oz3jorq9QKY">claire saffitz</a></li>
-        <li>raspberry pistachio - <a href="https://www.youtube.com/watch?v=ca91nxIRRyU">teak & thyme</a></li>
-      </ul>
-      <p class="infoBoxH">sound credits</p>
-      <ul>
-        <li>plate clink sound effect - my own</li>
-        <li><a href="https://freesound.org/people/Feraly_/sounds/861361/">boing/"bwung" sound effect</a>, freesound.org</li>
-        <li><a href="https://pixabay.com/sound-effects/film-special-effects-bubble-pop-06-351337/">pop sound effect</a>, pixabay</li>
-        <li><a href="https://pixabay.com/sound-effects/film-special-effects-cartoon-bite-39234/">munch sound effect, pitched</a>, pixabay</li>
-        <li><a href="https://pixabay.com/sound-effects/film-special-effects-caf%C3%A9coffee-shop-ambience-medium-to-small-swedish-caf%C3%A9-180801/">cafe ambiance</a>, pixabay</li>
-        <li><a href="https://pixabay.com/music/cafe-cafe-lofi-591791/">cafe lofi music</a>, pixabay</li>
-      </ul>
-      <p>all downloaded audio is used under approiate licenses. <a href="https://pixabay.com/service/license-summary/">Pixabay,</a>Creative Commons 0</p>
+      <details class="info-dropdown">
+        <summary class="infoBoxH">cake inspo & credits</summary>
+        <ul>
+          <li>strawberry cake - from memory</li>
+          <li>chocolate cake - <a href="https://www.youtube.com/watch?v=Oz3jorq9QKY" target="_blank"
+              rel="noopener">claire saffitz</a></li>
+          <li>raspberry pistachio - <a href="https://www.youtube.com/watch?v=ca91nxIRRyU" target="_blank"
+              rel="noopener">teak & thyme</a></li>
+        </ul>
+      </details>
+
+      <details class="info-dropdown">
+        <summary class="infoBoxH">sound credits</summary>
+        <ul>
+          <li>plate clink sound effect - my own</li>
+          <li><a href="https://freesound.org/people/Feraly_/sounds/861361/" target="_blank" rel="noopener">boing/"bwung"
+              sound effect</a>, freesound.org</li>
+          <li><a href="https://pixabay.com/sound-effects/film-special-effects-bubble-pop-06-351337/" target="_blank"
+              rel="noopener">pop sound effect</a>, pixabay</li>
+          <li><a href="https://pixabay.com/sound-effects/film-special-effects-cartoon-bite-39234/" target="_blank"
+              rel="noopener">munch sound effect, pitched</a>, pixabay</li>
+          <li><a
+              href="https://pixabay.com/sound-effects/film-special-effects-caf%C3%A9coffee-shop-ambience-medium-to-small-swedish-caf%C3%A9-180801/"
+              target="_blank" rel="noopener">cafe ambiance</a>, pixabay</li>
+          <li><a href="https://pixabay.com/music/cafe-cafe-lofi-591791/" target="_blank" rel="noopener">cafe lofi
+              music</a>, pixabay</li>
+        </ul>
+        <p id="soundExtra">all downloaded audio is used under appropriate licenses. <a
+            href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">Pixabay</a>, Creative
+          Commons 0</p>
+      </details>
+
       <button id="closeInfo" aria-label="Close">x</button>
     </div>
   </div> <!-- topbar div end -->

@@ -583,7 +583,7 @@ document.addEventListener('click', (event) => {
   }
 });
 
-document.addEventListener('click', () => {
+closeInfoBtn.addEventListener('click', () => { // adjusted to just the close button! 
   infoContent.classList.add('hidden');
   infoBtn.classList.remove('open');
 })

@@ -334,6 +334,10 @@ li {
     font-size: 0.8em;
 }
 
+#soundExtra {
+    font-size: 0.8em;
+}
+
 #infoBox {
     position: absolute;
     top: 85%;
@@ -350,10 +354,14 @@ li {
 #closeInfo {
     background: none;
     padding: 3px;
+    margin-top: 15px;
 }
 
 .infoBoxH{
     font-weight: 600;
+    font-family: "Outfit", sans-serif;
+    font-size: 0.9em;
+    color: #3C2218;
 }
 
 .cursor-fork {
