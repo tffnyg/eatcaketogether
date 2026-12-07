@@ -136,10 +136,11 @@ button:hover {
 #info {
     padding-top: 18px;
     padding-bottom: 18px;
+    max-height: 48px;
 }
 
 #audio {
-    max-height: 52px;
+    max-height: 48px;
     align-content: center;
 }
 
