@@ -360,6 +360,30 @@ const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 let isHoveringCake = false;
 
+// -------audio SFX, GEMINI
+const sfxMunch = new Audio('/audio/bite.mp3');
+sfxMunch.volume = 0.5;
+
+const sfxPlate = new Audio('/audio/plate-down.mp3');
+sfxPlate.volume = 0.5;
+
+const sfxBoing = new Audio('/audio/bwung.wav');
+sfxBoing.volume = 0.23;
+
+const sfxPop = new Audio('/audio/pop.mp3');
+sfxPop.volume = 0.55;
+
+function playSfx(audioEl) {
+  if (isMuted) return;
+  const clone = audioEl.cloneNode(); //overlaps bites cleanly
+  clone.volume = audioEl.volume;
+  clone.play().catch(() => { });
+}
+// -------audio SFX end 
+
+
+//------------------CAKE EVENTS -----------------
+
 function checkCakeHit(event) {
   const rect = renderer.domElement.getBoundingClientRect();
   pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
@@ -373,15 +397,22 @@ function checkCakeHit(event) {
 }
 
 let lastCursorEmit = 0;
+let lastBoingTime = 0; // <-- Move outside pointermove so it remembers the timestamp!
 
 window.addEventListener('pointermove', (e) => {
   const hovering = checkCakeHit(e);
   if (hovering && !isHoveringCake) {
     pokeCake(-0.5); // Subtle jiggle when your cursor brushes the cake
+
+    const boingNow = Date.now(); //sound effect
+    if (boingNow - lastBoingTime > 350) {
+      lastBoingTime = boingNow;
+      playSfx(sfxBoing);
+    }
   }
   isHoveringCake = hovering;
   document.body.style.cursor = hovering ? 'pointer' : 'default';
-  // Inside your existing pointermove listener:
+
   const now = performance.now();
   if (now - lastCursorEmit > 40) {
     lastCursorEmit = now;
@@ -654,6 +685,8 @@ socket.on('cakesTodayUpdate', (count) => {
 socket.on('cakeBitten', ({ currentBite: serverBite }) => {
   syncCakeBite(serverBite);
   pokeCake(-2.0);
+
+  playSfx(sfxMunch); //sound effect
 });
 
 // 2 & 5. Shared flavor change / reset
@@ -662,6 +695,10 @@ socket.on('cakeReset', ({ currentFlavour }) => {
   highlightFlavourButton(currentFlavour);
   resetCake();
   pokeCake(-1.5);
+
+
+  playSfx(sfxPlate); // sound effect
+  setTimeout(() => playSfx(sfxPop), 120);
 });
 
 // 7. Shared remote cursors
@@ -742,4 +779,6 @@ UNI.addEventListener('keydown', (e) => {
     joinTable();
   }
 })
+
+
 

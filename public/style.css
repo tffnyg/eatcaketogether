@@ -125,8 +125,6 @@ button {
     background-color: #EDE4DD;
     border-radius: 30px;
     /* border-width: 1px solid #40270D; */
-    max-height: 52px;
-    align-content: center;
 }
 
 button:hover {
@@ -134,14 +132,20 @@ button:hover {
     color: #EDE4DD;
 }
 
+
 #info {
     padding-top: 18px;
     padding-bottom: 18px;
 }
 
+#audio {
+    max-height: 52px;
+    align-content: center;
+}
+
 #audio img {
-    max-width: 23px;
-    max-height: 23px;
+    max-width: 20px;
+    max-height: 20px;
 }
 
 #reset {
