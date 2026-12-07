@@ -40,7 +40,10 @@
 
     <h1>eat cake together</h1>
     <button class="buttons" id="info"> info </button>
-    <button class="buttons" id="audio"><img src="/images/soundICON.png" alt=""></button>
+    <button class="buttons" id="audio" aria-label="Mute audio">
+      <img id="soundOnIcon" src="/images/soundICON.png" alt="Sound on">
+      <img id="soundOffIcon" src="/images/soundICON_mute.png" alt="Sound off" class="hidden">
+    </button>
     <button class="buttons" id="cakeType">🍰</button>
 
     <div id="flavours" class="flavour-dropdown hidden">

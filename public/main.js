@@ -573,7 +573,7 @@ const eaterCountCont = document.getElementById('eaterCount');
 const cursorsLayer = document.getElementById('cursorsLayer');
 const remoteCursors = new Map();
 const cakesEatenTodayNUM = document.getElementById('cakesTodayCount');
-let latestPlayerCount = 0; 
+let latestPlayerCount = 0;
 
 // 1 & 2 & 4. Fading activity logs
 socket.on('logEntry', (message) => {
@@ -589,7 +589,7 @@ socket.on('logEntry', (message) => {
 
 // 3. Active cake eater count -- fork generator
 socket.on('playerCount', (count) => {
-  latestPlayerCount = count; 
+  latestPlayerCount = count;
   renderForks(latestPlayerCount);
   // eaterCountCont.innerHTML = ''; //wipe forks clean 
   // // eaterCountText.textContent = `${count} active cake ${count === 1 ? 'eater' : 'eaters'}`;
@@ -602,17 +602,17 @@ socket.on('playerCount', (count) => {
   // }
 });
 
-function renderForks(count){
+function renderForks(count) {
   let maxForks;
   eaterCountCont.innerHTML = ''; //wipe forks clean 
-  
-  if (window.innerWidth < 600){ 
+
+  if (window.innerWidth < 600) {
     maxForks = 3; // mobile 
-  } else if (window.innerWidth >= 600 && window.innerWidth <= 1000){ //tablet
+  } else if (window.innerWidth >= 600 && window.innerWidth <= 1000) { //tablet
     maxForks = 9; // tablet, smaller desktop
   } else {
     maxForks = 16; // desktop
-  }; 
+  };
 
   let ForkstoShow = Math.min(count, maxForks);
 
@@ -624,15 +624,15 @@ function renderForks(count){
     eaterCountCont.appendChild(forkI);
   };
 
-  if (count > maxForks){ //if there is overflow add text - GEMINI
-    const extra = count - maxForks; 
+  if (count > maxForks) { //if there is overflow add text - GEMINI
+    const extra = count - maxForks;
     const extraBadge = document.createElement('span');
 
     extraBadge.classList.add('fork-overflow');
     extraBadge.textContent = '+ ' + extra;
     eaterCountCont.appendChild(extraBadge);
   };
-  
+
 }
 
 window.addEventListener('resize', () => renderForks(latestPlayerCount)); // resize forks - GEMINI
@@ -686,20 +686,53 @@ socket.on('cursorRemove', (id) => {
   }
 });
 
+// mute button, GEMINI
+const muteBtn = document.getElementById('audio');
+const soundOnIcon = document.getElementById('soundOnIcon');
+const soundOffIcon = document.getElementById('soundOffIcon');
+
+muteBtn.addEventListener('click', () => {
+  isMuted = !isMuted;
+  cafeAmbience.muted = isMuted;
+  cafeLofi.muted = isMuted;
+
+  soundOnIcon.classList.toggle('hidden', isMuted);
+  soundOffIcon.classList.toggle('hidden', !isMuted);
+});
+
 // username input card - Gemini Guidance 
 let EO = document.getElementById("entryOverlay");
 let UNI = document.getElementById("UserNameInput");
 let SN = document.getElementById("submitName");
 
+// ------------- audio variables, GEMINI 
+const cafeAmbience = new Audio('/audio/cafe_ambiance.mp3');
+cafeAmbience.loop = true;
+cafeAmbience.volume = 0.10;
+
+const cafeLofi = new Audio('/audio/cafe-lofi.mp3');
+cafeLofi.loop = true;
+cafeLofi.volume = 0.18;
+
+let isMuted = false;
+let hasEnteredTable = false;
+// ---- audio varibles end 
+
 function joinTable() {
   const playerName = UNI.value.trim() || 'cake lover'; // GEMINI
-  
-  if (EO.classList.contains('hidden')){
+
+  if (EO.classList.contains('hidden')) {
     return;
   } //double check before function is re-run
-  
+
   socket.emit('joinTable', playerName);
   EO.classList.add('hidden');
+
+  hasEnteredTable = true;
+  if (!isMuted) {
+    cafeAmbience.play().catch(() => { });
+    cafeLofi.play().catch(() => { });
+  }
 }
 
 SN.addEventListener('click', joinTable);
@@ -710,14 +743,3 @@ UNI.addEventListener('keydown', (e) => {
   }
 })
 
-// ------------- audio 
-const cafeAmbience = new Audio('/audio/cafe_ambiance.mp3');
-cafeAmbience.loop = true; 
-cafeAmbience.volume = 0.12;
-
-const cafeLofi = new Audio('/audio/cafe-lofi.mp3');
-cafeLofi.loop = true;
-cafeLofi.volume = 0.18;
-
-let isMuted = false;
-let hasEnteredTable = false;
