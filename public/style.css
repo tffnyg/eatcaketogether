@@ -240,7 +240,7 @@ button:hover {
 .fork-overflow {
     align-self: center;
     font-weight: 400;
-    color:#6E554B;
+    color: #6E554B;
     font-size: 0.95em;
     margin-right: 1em;
 }
@@ -357,7 +357,7 @@ li {
     margin-top: 15px;
 }
 
-.infoBoxH{
+.infoBoxH {
     font-weight: 600;
     font-family: "Outfit", sans-serif;
     font-size: 0.9em;
@@ -400,20 +400,20 @@ li {
 /* username input overlay */
 #entryOverlay {
     position: fixed;
-    inset:0; 
+    inset: 0;
     z-index: 100;
     backdrop-filter: blur(6px);
     transition: opacity 0.35s ease;
 }
 
-.entryCard{
+.entryCard {
     position: fixed;
-    inset:0; 
+    inset: 0;
     z-index: 100;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center; 
+    justify-content: center;
     background-color: #3C2218;
     max-width: 50%;
     max-height: 50%;
@@ -435,13 +435,13 @@ li {
     background-color: #6e564c;
 }
 
-#entryICON{
+#entryICON {
     max-width: 100px;
     max-height: 100px;
 }
 
 
-h2{
+h2 {
     text-align: center;
     font-size: 2.25em;
     font-family: "Fredoka", sans-serif;
@@ -449,8 +449,8 @@ h2{
     color: #EDE4DD;
 }
 
-#entryOverlay.hidden{
-    opacity: 0; 
+#entryOverlay.hidden {
+    opacity: 0;
     pointer-events: none;
     display: flex;
 }
@@ -461,6 +461,6 @@ input[type=text] {
     font-family: inherit;
     font-weight: 500;
     font-size: 1em;
-    color:#40270D;
+    color: #40270D;
     background-color: #EDE4DD;
 }

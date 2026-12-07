@@ -65,7 +65,7 @@ io.on('connection', (socket) => {
 
     //UserName Input Popup 
     socket.on('joinTable', (rawName) => {
-        if (activeUsers.has(socket.id)){
+        if (activeUsers.has(socket.id)) {
             return;
         };
         userName = (typeof rawName === 'string' ? rawName.trim().slice(0, 16) : '') || 'cake lover';
@@ -93,10 +93,10 @@ io.on('connection', (socket) => {
 
     socket.on('disconnect', () => {
         console.log('a cake eater left:', socket.id);
-       if (activeUsers.delete(socket.id)){
-        io.emit('playerCount', activeUsers.size);
-        io.emit('cursorRemove', socket.id);
-       };
+        if (activeUsers.delete(socket.id)) {
+            io.emit('playerCount', activeUsers.size);
+            io.emit('cursorRemove', socket.id);
+        };
     });
 });
 
