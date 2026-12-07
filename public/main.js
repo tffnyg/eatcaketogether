@@ -648,3 +648,27 @@ socket.on('cursorRemove', (id) => {
   }
 });
 
+// username input card - Gemini Guidance 
+let EO = document.getElementById("entryOverlay");
+let UNI = document.getElementById("UserNameInput");
+let SN = document.getElementById("submitName");
+
+function joinTable() {
+  const playerName = UNI.value.trim() || 'cake lover'; // GEMINI
+  
+  if (EO.classList.contains('hidden')){
+    return;
+  } //double check before function is re-run
+  
+  socket.emit('joinTable', playerName);
+  EO.classList.add('hidden');
+}
+
+SN.addEventListener('click', joinTable);
+
+UNI.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    joinTable();
+  }
+})
+

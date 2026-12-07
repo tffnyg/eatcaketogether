@@ -220,9 +220,9 @@ button:hover {
     max-height: 2em;
 }
 
-.fork:hover {
+/* .fork:hover {
     opacity: 0.5;
-}
+} */
 
 #logContainer {
     position: fixed;
@@ -277,7 +277,7 @@ button:hover {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 20;
+    z-index: 4;
 }
 
 .remote-cursor {
@@ -357,4 +357,58 @@ li {
     font-weight: 600;
     font-family: "Fredoka", sans-serif;
     color: #45352F;
+}
+
+/* username input overlay */
+#entryOverlay {
+    position: fixed;
+    inset:0; 
+    z-index: 100;
+    backdrop-filter: blur(6px);
+    transition: opacity 0.35s ease;
+}
+
+.entryCard{
+    position: fixed;
+    inset:0; 
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    background-color: #3C2218;
+    max-width: 50%;
+    max-height: 50%;
+    margin: auto auto;
+    border-radius: 10px;
+}
+
+.entryCard button {
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 30px;
+}
+
+#submitName:hover {
+    background-color: #6e564c;
+}
+
+#entryICON{
+    max-width: 100px;
+    max-height: 100px;
+}
+
+
+h2{
+    text-align: center;
+    font-size: 2em;
+    font-family: "Fredoka", sans-serif;
+    font-weight: 600;
+    color: #EDE4DD;
+}
+
+#entryOverlay.hidden{
+    opacity: 0; 
+    pointer-events: none;
+    display: flex;
 }

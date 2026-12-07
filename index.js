@@ -26,9 +26,9 @@ app.get('/about', (request, response) => {
 
 // mathura's code above ^
 let currentFlavour = 'strawberry';
-let currentBite = 0; 
-const MAX_BITES = 13; 
-let userCounter = 0; 
+let currentBite = 0;
+const MAX_BITES = 13;
+// let userCounter = 0; - no longer needed since custom usernames are being added 
 const activeUsers = new Map();  // maps users into a table dataset
 
 const joinPrompts = ['is feeling peckish', 'wants cake', 'has sat at the table'];
@@ -40,47 +40,63 @@ io.on('connection', (socket) => {
     checkDailyReset();
 
     //online user counter
-    userCounter++;
-    const userName = 'user ' + userCounter;
-    activeUsers.set(socket.id, {name: userName});
-    socket.emit('initState', {currentFlavour, currentBite, cakesEatenToday});
-    io.emit('playerCount', activeUsers.size);
-    const prompt = (joinPrompts[Math.floor(Math.random() * joinPrompts.length)]);
-        io.emit('logEntry', userName + ' ' + prompt);
-    
+    //userCounter++;
+    let userName = null;
+    //activeUsers.set(socket.id, { name: userName });
+    socket.emit('initState', { currentFlavour, currentBite, cakesEatenToday });
+    //io.emit('playerCount', activeUsers.size);
+    //const prompt = (joinPrompts[Math.floor(Math.random() * joinPrompts.length)]);
+    //io.emit('logEntry', userName + ' ' + prompt);
+
     //broadcast bite sequence 
-    socket.on('takeBite', () =>{
-        if (currentBite < MAX_BITES){
+    socket.on('takeBite', () => {
+        if (currentBite < MAX_BITES) {
             currentBite++;
-            io.emit('cakeBitten', {currentBite});
+            io.emit('cakeBitten', { currentBite });
 
             //cake counter -- full cake eaten 
-            if(currentBite === MAX_BITES){
+            if (currentBite === MAX_BITES) {
                 checkDailyReset();
                 cakesEatenToday++;
-                io.emit('cakesTodayUpdate', cakesEatenToday); 
+                io.emit('cakesTodayUpdate', cakesEatenToday);
             }
         }
     });
-    
+
+    //UserName Input Popup 
+    socket.on('joinTable', (rawName) => {
+        if (activeUsers.has(socket.id)){
+            return;
+        };
+        userName = (typeof rawName === 'string' ? rawName.trim().slice(0, 16) : '') || 'cake lover';
+        activeUsers.set(socket.id, { name: userName });
+        io.emit('playerCount', activeUsers.size);
+        const prompt = joinPrompts[Math.floor(Math.random() * joinPrompts.length)];
+        io.emit('logEntry', userName + ' ' + prompt); //GEMINI
+    })
+
     //change flavour for everyone
-    socket.on('changeFlavour', ({flavour})=>{
+    socket.on('changeFlavour', ({ flavour }) => {
         currentFlavour = flavour;
-        currentBite = 0; 
-        io.emit('cakeReset', {currentFlavour, currentBite});
+        currentBite = 0;
+        io.emit('cakeReset', { currentFlavour, currentBite });
         io.emit('logEntry', userName + ' got a new slice of cake!');
     })
 
     //cursor coordinates
-    socket.on('cursorMove', ({x, y})=> {
-        socket.broadcast.emit('remoteCursor', {id: socket.id, name: userName, x, y});
+    socket.on('cursorMove', ({ x, y }) => {
+        if (!activeUsers.has(socket.id)) {
+            return;
+        } // if no userid, cursor coordinates is not projected
+        socket.broadcast.emit('remoteCursor', { id: socket.id, name: userName, x, y });
     })
 
     socket.on('disconnect', () => {
         console.log('a cake eater left:', socket.id);
-        activeUsers.delete(socket.id);
+       if (activeUsers.delete(socket.id)){
         io.emit('playerCount', activeUsers.size);
         io.emit('cursorRemove', socket.id);
+       };
     });
 });
 
@@ -98,19 +114,19 @@ server.listen(PORT, () => {
 
 // --------------------Cakes Eaten Today Counter 
 
-function getTodayString(){
-  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
-} 
+function getTodayString() {
+    return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+}
 
 let cakesEatenToday = 0;
 let lastResetDate = getTodayString();
 
 function checkDailyReset() {
-let today = getTodayString();
-  if (lastResetDate !== today){
-    cakesEatenToday = 0; 
-    lastResetDate = today;
-  }
+    let today = getTodayString();
+    if (lastResetDate !== today) {
+        cakesEatenToday = 0;
+        lastResetDate = today;
+    }
 };
 
 
