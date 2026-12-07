@@ -215,9 +215,18 @@ button:hover {
     gap: 5px;
 }
 
+/* playerCount, forks Styling */
 .fork {
     max-width: 2em;
     max-height: 2em;
+}
+
+.fork-overflow {
+    align-self: center;
+    font-weight: 400;
+    color:#6E554B;
+    font-size: 0.95em;
+    margin-right: 1em;
 }
 
 /* .fork:hover {

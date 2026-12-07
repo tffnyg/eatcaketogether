@@ -567,12 +567,13 @@ function highlightFlavourButton(flavorKey) {
   }
 }
 
-// socket Listeners - GEMINI
+// -----------------------------------------socket Listeners - GEMINI
 const logContainer = document.getElementById('logContainer');
 const eaterCountCont = document.getElementById('eaterCount');
 const cursorsLayer = document.getElementById('cursorsLayer');
 const remoteCursors = new Map();
 const cakesEatenTodayNUM = document.getElementById('cakesTodayCount');
+let latestPlayerCount = 0; 
 
 // 1 & 2 & 4. Fading activity logs
 socket.on('logEntry', (message) => {
@@ -586,18 +587,55 @@ socket.on('logEntry', (message) => {
   setTimeout(() => entry.remove(), 3500);
 });
 
-// 3. Active cake eater count
+// 3. Active cake eater count -- fork generator
 socket.on('playerCount', (count) => {
+  latestPlayerCount = count; 
+  renderForks(latestPlayerCount);
+  // eaterCountCont.innerHTML = ''; //wipe forks clean 
+  // // eaterCountText.textContent = `${count} active cake ${count === 1 ? 'eater' : 'eaters'}`;
+  // for (let i = 0; i < count; i++) {
+  //   const forkI = document.createElement('img');
+  //   forkI.src = '/images/forkICON.png';
+  //   forkI.alt = 'cake eater';
+  //   forkI.classList.add('fork');
+  //   eaterCountCont.appendChild(forkI);
+  // }
+});
+
+function renderForks(count){
+  let maxForks;
   eaterCountCont.innerHTML = ''; //wipe forks clean 
-  // eaterCountText.textContent = `${count} active cake ${count === 1 ? 'eater' : 'eaters'}`;
-  for (let i = 0; i < count; i++) {
+  
+  if (window.innerWidth < 600){ 
+    maxForks = 5; // mobile 
+  } else if (window.innerWidth >= 600 && window.innerWidth <= 1000){ //tablet
+    maxForks = 9; // tablet, smaller desktop
+  } else {
+    maxForks = 16; // desktop
+  }; 
+
+  let ForkstoShow = Math.min(count, maxForks);
+
+  for (let i = 0; i < ForkstoShow; i++) {
     const forkI = document.createElement('img');
     forkI.src = '/images/forkICON.png';
     forkI.alt = 'cake eater';
     forkI.classList.add('fork');
     eaterCountCont.appendChild(forkI);
-  }
-});
+  };
+
+  if (count > maxForks){ //if there is overflow add text - GEMINI
+    const extra = count - maxForks; 
+    const extraBadge = document.createElement('span');
+
+    extraBadge.classList.add('fork-overflow');
+    extraBadge.textContent = '+ ' + extra;
+    eaterCountCont.appendChild(extraBadge);
+  };
+  
+}
+
+window.addEventListener('resize', () => renderForks(latestPlayerCount)); // resize forks - GEMINI
 
 // 5. Initial sync for late joiners
 socket.on('initState', ({ currentFlavour, currentBite: serverBite, cakesEatenToday }) => {
