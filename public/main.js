@@ -371,7 +371,7 @@ const sfxBoing = new Audio('/audio/bwung.wav');
 sfxBoing.volume = 0.23;
 
 const sfxPop = new Audio('/audio/pop.mp3');
-sfxPop.volume = 0.55;
+sfxPop.volume = 0.45;
 
 function playSfx(audioEl) {
   if (isMuted) return;
