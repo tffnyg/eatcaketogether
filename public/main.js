@@ -710,3 +710,14 @@ UNI.addEventListener('keydown', (e) => {
   }
 })
 
+// ------------- audio 
+const cafeAmbience = new Audio('/audio/cafe_ambiance.mp3');
+cafeAmbience.loop = true; 
+cafeAmbience.volume = 0.12;
+
+const cafeLofi = new Audio('/audio/cafe-lofi.mp3');
+cafeLofi.loop = true;
+cafeLofi.volume = 0.18;
+
+let isMuted = false;
+let hasEnteredTable = false;
