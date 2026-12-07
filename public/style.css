@@ -307,6 +307,7 @@ button:hover {
     opacity: 1;
 }
 
+
 p {
     font-family: "Outfit", sans-serif;
     font-size: 0.9em;
@@ -333,6 +334,10 @@ li {
 #closeInfo {
     background: none;
     padding: 3px;
+}
+
+.infoBoxH{
+    font-weight: 600;
 }
 
 .cursor-fork {
@@ -392,10 +397,14 @@ li {
     border-radius: 10px;
 }
 
-.entryCard button {
+#submitName {
     margin-left: 0;
     margin-right: 0;
     margin-top: 30px;
+    font-size: 1em;
+    background-color: #e2d4c9;
+    padding-left: 23px;
+    padding-right: 23px;
 }
 
 #submitName:hover {
@@ -410,7 +419,7 @@ li {
 
 h2{
     text-align: center;
-    font-size: 2em;
+    font-size: 2.25em;
     font-family: "Fredoka", sans-serif;
     font-weight: 600;
     color: #EDE4DD;
@@ -420,4 +429,14 @@ h2{
     opacity: 0; 
     pointer-events: none;
     display: flex;
+}
+
+/* input box styling */
+input[type=text] {
+    padding: 12px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 1em;
+    color:#40270D;
+    background-color: #EDE4DD;
 }

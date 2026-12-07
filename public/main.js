@@ -607,7 +607,7 @@ function renderForks(count){
   eaterCountCont.innerHTML = ''; //wipe forks clean 
   
   if (window.innerWidth < 600){ 
-    maxForks = 5; // mobile 
+    maxForks = 3; // mobile 
   } else if (window.innerWidth >= 600 && window.innerWidth <= 1000){ //tablet
     maxForks = 9; // tablet, smaller desktop
   } else {
