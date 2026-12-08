@@ -121,7 +121,7 @@ h1 {
 }
 
 .buttons {
-    margin-right: 30px;
+    margin-right: 20px;
     float: right;
 }
 
@@ -145,17 +145,18 @@ button:hover {
 #info {
     padding-top: 18px;
     padding-bottom: 18px;
-    max-height: 48px;
+    max-height: 52px;
 }
 
 #audio {
-    max-height: 48px;
+    max-height: 52px;
     align-content: center;
 }
 
 #audio img {
     max-width: 20px;
     max-height: 20px;
+    object-fit: contain;
 }
 
 #reset {
@@ -359,19 +360,57 @@ li {
     z-index: 12;
     max-width: 280px;
     width: max-content;
+    max-height: 75vh;
+    overflow-y: auto;
+    box-sizing: border-box;
 }
 
+/* infoBox summary/details fixes - Gemini */
+.info-dropdown {
+    margin-bottom: 8px;
+}
+
+.info-dropdown summary {
+    display: block;
+    padding: 8px 10px;
+    margin: 0 -10px; /* Keeps text aligned with your paragraphs while expanding the clickable box */
+    border-radius: 6px;
+    user-select: none;
+    transition: background-color 0.15s ease;
+}
+
+.info-dropdown summary:hover {
+    color: #776157;
+}
+
+/* internal info box fixes -GEMINI*/
 #closeInfo {
     background: none;
-    padding: 3px;
+    padding: 4px 8px;
     margin-top: 15px;
+    margin-right: 0;
+    border-radius: 6px;
+}
+
+#closeInfo:hover {
+    background-color: #EDE4DD;
+    color: #3C2218;
+}
+
+#infoBox a {
+    color: #776157;
+    text-underline-offset: 2px;
+}
+
+#infoBox a:hover {
+    color: #3C2218;
 }
 
 .infoBoxH {
     font-weight: 600;
     font-family: "Outfit", sans-serif;
     font-size: 0.9em;
-    color: #3C2218;
+    color: #241611;
 }
 
 .cursor-fork {
@@ -474,4 +513,31 @@ input[type=text] {
     font-size: 1em;
     color: #40270D;
     background-color: #EDE4DD;
+}
+
+h1,
+button,
+.cakeCounter,
+#slowDownMsg,
+#eaterCount {
+    user-select: none;
+}
+/* prevent accidental user highlight - GEMINI */
+
+
+/* specific sizing for mobile */
+
+@media (max-width: 600px) {
+    /* gemini */
+    #infoBox { 
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -50%);
+        width: calc(100vw - 40px);
+        max-width: 340px;
+        max-height: 75vh;
+        padding: 22px;
+    }
 }
