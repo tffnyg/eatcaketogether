@@ -32,13 +32,19 @@ controls.minDistance = 2.5;      // Prevent zooming inside the cake
 controls.maxDistance = 8.5;      // Prevent zooming too far away
 controls.maxPolarAngle = Math.PI / 2 - 0.05; // Stop camera from going under the table
 
-// SETUP 5. Warm Cafe Lighting
-const hemiLight = new THREE.HemisphereLight(0xFFF8E7, 0x8C6D53, 1.1);
+// SETUP 5. Warm Cafe Lighting - GEMINI
+const hemiLight = new THREE.HemisphereLight(0xFFF8E7, 0xEAD6C3, 1.65);
 scene.add(hemiLight);
 
-const dirLight = new THREE.DirectionalLight(0xFFE6C2, 1.4);
-dirLight.position.set(4, 7, 5);
+// Main overhead cafe lamp at a slight angle
+const dirLight = new THREE.DirectionalLight(0xFFE6C2, 1.15);
+dirLight.position.set(1.8, 9, 2.2); // High overhead (Y=9), slight angle on X and Z
 scene.add(dirLight);
+
+// Soft fill light from the opposite side so orbiting behind the cake isn't dark
+const fillLight = new THREE.DirectionalLight(0xFFF4E4, 0.7);
+fillLight.position.set(-3.5, 2.5, -3);
+scene.add(fillLight);
 
 // // 6. Temporary Test Cube (to verify layering)
 // const testBox = new THREE.Mesh(
@@ -82,11 +88,11 @@ const cakeFLAVOURS = {
 
 
 // -----PLATE with crumbs! Gemini updated the plate code in full ------------------
-const plateColor = 0xFCFBF0;
+const plateColor = 0xE0DCC8;
 const plateRimColor = cakeFLAVOURS.strawberry.plateRim;
 
-const plateMat = new THREE.MeshStandardMaterial({ color: plateColor, roughness: 0.25 });
-const outerRimMat = new THREE.MeshStandardMaterial({ color: plateRimColor, roughness: 0.35 });
+const plateMat = new THREE.MeshStandardMaterial({ color: plateColor, roughness: 0.5 });
+const outerRimMat = new THREE.MeshStandardMaterial({ color: plateRimColor, roughness: 0.45 });
 
 // 2D cross-section spun 360° around the Y-axis
 const platePoints = [
@@ -193,11 +199,11 @@ let hasDollop = true;
 let hasBerry = true;
 let berryColour = 0xD93848;
 
-const berryMat = new THREE.MeshStandardMaterial({ color: berryColour, roughness: 0.25 });
+const berryMat = new THREE.MeshStandardMaterial({ color: berryColour, roughness: 0.45 });
 
 const spongeMat = new THREE.MeshStandardMaterial({ color: spongeColour, roughness: 0.8 });
-const creamMat = new THREE.MeshStandardMaterial({ color: creamColour, roughness: 0.5 });
-const frostingMat = new THREE.MeshStandardMaterial({ color: frostingColour, roughness: 0.4 });
+const creamMat = new THREE.MeshStandardMaterial({ color: creamColour, roughness: 0.75 });
+const frostingMat = new THREE.MeshStandardMaterial({ color: frostingColour, roughness: 0.75 });
 
 const cakeGroup = new THREE.Group();
 const biteChunks = [];
