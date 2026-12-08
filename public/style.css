@@ -352,7 +352,7 @@ li {
 #infoBox {
     position: absolute;
     top: 85%;
-    right: 220px;
+    right: 200px;
     background: #FFFDF8;
     border: 1px solid #3C2218;
     border-radius: 10px;
@@ -362,7 +362,6 @@ li {
     width: max-content;
     max-height: 75vh;
     overflow-y: auto;
-    box-sizing: border-box;
 }
 
 /* infoBox summary/details fixes - Gemini */
@@ -531,12 +530,12 @@ button,
     /* gemini */
     #infoBox { 
         position: fixed;
-        top: 50%;
+        top: 37%;
         left: 50%;
         right: auto;
         transform: translate(-50%, -50%);
-        width: calc(100vw - 40px);
-        max-width: 340px;
+        width: calc(100vw - 30px);
+        max-width: 360px;
         max-height: 75vh;
         padding: 22px;
     }
