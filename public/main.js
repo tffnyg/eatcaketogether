@@ -417,7 +417,10 @@ window.addEventListener('pointermove', (e) => {
     }
   }
   isHoveringCake = hovering;
-  document.body.style.cursor = hovering ? 'pointer' : 'default';
+  document.body.style.cursor = hovering
+  ? "url('/images/fork-cursor.png') 0 0, pointer"
+  : "url('/images/fork-cursor.png') 0 0, auto";
+// custom cursor insurance 
 
   const now = performance.now();
   if (now - lastCursorEmit > 40) {
@@ -487,6 +490,10 @@ window.addEventListener('pointerup', (e) => { // bite progression
     socket.emit('takeBite');
   }
 });
+
+//custom cursor event listeners - GEMINI
+window.addEventListener('pointerdown', () => document.body.classList.add('clicking'));
+window.addEventListener('pointerup', () => document.body.classList.remove('clicking'));
 
 // SETUP 7. Handle Window Resize
 window.addEventListener('resize', () => {

@@ -1,3 +1,12 @@
+/* custom cursor applies to EVERYTHING - Gemini */
+*, *::before, *::after {
+  cursor: url('/images/fork-cursor.png') 0 0, auto !important;
+}
+
+body.clicking *, body.clicking *::before, body.clicking *::after {
+  cursor: url('/images/fork-cursor-click.png') 0 0, auto !important;
+}
+
 body {
     background-color: #FFFDED;
     overflow: hidden;
