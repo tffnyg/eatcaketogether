@@ -10,6 +10,7 @@
 
   <link rel="stylesheet" href="style.css">
 
+  <!-- THREE JS library link -->
   <script type="importmap">
     {
       "imports": {
@@ -24,10 +25,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@100..900&display=swap"
     rel="stylesheet">
-
 </head>
 
+<!-- //////////////////////////////////// -->
+
 <body>
+
+  <!------- Entry Overlay/ Username Input ------->
   <div id="entryOverlay">
     <div class="entryCard">
       <h2>eat cake together</h2>
@@ -37,8 +41,8 @@
     </div>
   </div>
 
+  <!------ TopBar Menu -------->
   <div class="topbar">
-
     <h1>eat cake together</h1>
     <button class="buttons" id="info"> info </button>
     <button class="buttons" id="audio" aria-label="Mute audio">
@@ -47,6 +51,7 @@
     </button>
     <button class="buttons" id="cakeType"><img src="/images/cake_ani_loop.gif" alt="🍰"></button>
 
+    <!----- flavour dropdown menu ----->
     <div id="flavours" class="flavour-dropdown hidden">
       <button class="flavourBTN active" data-flavour="strawberry"><img src="/images/strawberryICON.png" alt="">
         strawberry shortcake</button>
@@ -56,6 +61,7 @@
         pistachio </button>
     </div>
 
+    <!----- info popdown ----->
     <div id="infoBox" class="hidden">
       <p>a simple but sweet experience. made with love (for cake) and ima connections lab.</p>
       <p style="text-align:right; padding-right:12px"><i>tiffany s.</i></p>
@@ -65,6 +71,7 @@
       <p>cake counter resets everyday at midnight EST (New York/Toronto) time or however long the server is hosted for;
         whichever comes first.</p>
       <br>
+
       <details class="info-dropdown">
         <summary class="infoBoxH">cake inspo & credits</summary>
         <ul>
@@ -75,7 +82,7 @@
               rel="noopener">teak & thyme</a></li>
         </ul>
       </details>
-
+      <!-- dropdown -->
       <details class="info-dropdown">
         <summary class="infoBoxH">sound credits</summary>
         <ul>
@@ -100,12 +107,12 @@
 
       <button id="closeInfo" aria-label="Close">x</button>
     </div>
-  </div> <!-- topbar div end -->
-
-
+  </div> 
+  <!------- topbar div END --------->
 
   <button id="reset">get new slice</button>
 
+  <!---- background custom blurs ---->
   <div class="backgroundC">
     <!-- <div id="colour1"></div> -->
     <div id="colour2"></div>
@@ -115,12 +122,11 @@
 
   <div id="ThreeJSCanvas"></div>
 
-  <!-- grain code from https://lovecss.com/css-noise-generator, film grain -->
+  <!-------- grain code from https://lovecss.com/css-noise-generator, film grain --------->
   <div class="grain-overlay"></div>
 
-  <div id="logContainer">
-    <!---<p>test log entry</p>--->
-  </div>
+  <!------>
+  <div id="logContainer"></div>
 
   <div id="eaterCount">
     <img class="fork" src="/images/forkICON.png" alt="cake eater">
@@ -134,16 +140,15 @@
   </div>
 
   <div id="cursorsLayer"></div>
+  <!------>
 
-  <!-------------------------------------- --------------------------->
   <!--------------------- SCRIPT JS LINKS  --------------------------->
   <script src="/socket.io/socket.io.js"></script>
 
-  <!-- threeJs link -->
+  <!----- threeJs link ------>
   <script type="module" src="main.js"></script>
+  <!-------------------------------------- --------------------------->
 
-  <!-- regular js
-    <script src="app.js"></script> -->
 </body>
 
 </html>

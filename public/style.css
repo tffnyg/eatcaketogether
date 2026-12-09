@@ -7,6 +7,7 @@ body.clicking *, body.clicking *::before, body.clicking *::after {
   cursor: url('/images/fork-cursor-click.png') 0 0, auto !important;
 }
 
+/* ---- major element styling -------------------- */
 body {
     background-color: #FFFDED;
     overflow: hidden;
@@ -14,6 +15,67 @@ body {
     font-weight: 300;
 }
 
+h1 {
+    font-size: 1.25em;
+    margin-right: auto;
+    padding-right: 20px;
+    font-family: "Fredoka", sans-serif;
+    font-weight: 600;
+    color: #3C2218;
+}
+
+button {
+    padding: 16px;
+    margin-right: 50px;
+    font-family: "Outfit", sans-serif;
+    color: #40270D;
+    border-width: 0cap;
+    background-color: #EDE4DD;
+    /* EDE4DD */
+    border-radius: 30px;
+    /* border-width: 1px solid #40270D; */
+}
+
+button:hover {
+    background-color: #3C2218;
+    color: #EDE4DD;
+}
+
+p {
+    font-family: "Outfit", sans-serif;
+    font-size: 0.9em;
+    color: #3C2218;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.25em;
+    font-family: "Fredoka", sans-serif;
+    font-weight: 600;
+    color: #EDE4DD;
+}
+
+strong {
+    font-weight: 500;
+}
+
+li {
+    font-size: 0.8em;
+}
+
+h1,
+button,
+.cakeCounter,
+#slowDownMsg,
+#eaterCount {
+    user-select: none;
+}
+/* prevent accidental user highlight - GEMINI */
+
+/* ------------------------------------------------------- */
+
+
+/* custom background colours START */
 .backgroundC {
     /* height: 98vh;
     width: 98vw; */
@@ -73,8 +135,10 @@ body {
     opacity: 0.4;
     /* #FFFDD0, #E3CEB3 */
 }
+/* --- custom background colours END ------------*/
 
-/* grain overlay code from https://lovecss.com/css-noise-generator, film grain*/
+
+/* --- grain overlay code from https://lovecss.com/css-noise-generator, film grain ---*/
 .grain-overlay {
     position: fixed;
     /* isolation: isolate; */
@@ -94,7 +158,8 @@ body {
     mix-blend-mode: overlay;
 }
 
-/* 3Js canvas  */
+
+/*--- THREE JS canvas ---------*/
 #ThreeJSCanvas {
     position: fixed;
     inset: 0;
@@ -102,6 +167,7 @@ body {
 }
 
 
+/* --- topbar styling START ----------- */
 .topbar {
     display: flex;
     position: relative;
@@ -111,37 +177,10 @@ body {
     height: 10%;
 }
 
-h1 {
-    font-size: 1.25em;
-    margin-right: auto;
-    padding-right: 20px;
-    font-family: "Fredoka", sans-serif;
-    font-weight: 600;
-    color: #3C2218;
-}
-
 .buttons {
     margin-right: 10px;
     float: right;
 }
-
-button {
-    padding: 16px;
-    margin-right: 50px;
-    font-family: "Outfit", sans-serif;
-    color: #40270D;
-    border-width: 0cap;
-    background-color: #EDE4DD;
-    /* EDE4DD */
-    border-radius: 30px;
-    /* border-width: 1px solid #40270D; */
-}
-
-button:hover {
-    background-color: #3C2218;
-    color: #EDE4DD;
-}
-
 
 #info {
     padding-top: 18px;
@@ -177,15 +216,6 @@ button:hover {
     filter: drop-shadow(1px 1px 4px rgba(60, 34, 24, 0.35));
 }
 
-#reset {
-    position: absolute;
-    bottom: 0;
-    margin-bottom: 2em;
-    margin-left: 2em;
-    z-index: 10;
-}
-
-
 #cakeType.open {
     background-color: #3C2218;
     color: #EDE4DD;
@@ -196,7 +226,6 @@ button:hover {
     color: #EDE4DD;
 }
 
-/* gemini credit  */
 .flavour-dropdown {
     position: absolute;
     top: 85%;
@@ -244,10 +273,20 @@ button:hover {
     max-width: 6em;
     vertical-align: middle;
 }
+/* gemini credit flavour dropdown styling help */
+/* --- topbar styling END ------------------------ */
 
-/* gemini credit */
 
-/* log entry content styling */
+#reset {
+    position: absolute;
+    bottom: 0;
+    margin-bottom: 2em;
+    margin-left: 2em;
+    z-index: 10;
+}
+
+
+/* --- log entry content styling ------------------------ */
 #eaterCount {
     position: fixed;
     bottom: 0;
@@ -261,31 +300,13 @@ button:hover {
     gap: 5px;
 }
 
-/* playerCount, forks Styling */
-.fork {
-    max-width: 2em;
-    max-height: 2em;
-}
-
-.fork-overflow {
-    align-self: center;
-    font-weight: 400;
-    color: #6E554B;
-    font-size: 0.95em;
-    margin-right: 1em;
-}
-
-/* .fork:hover {
-    opacity: 0.5;
-} */
-
 #logContainer {
     position: fixed;
     bottom: 60px;
     right: 40px;
     z-index: 12;
     max-width: 25vw;
-    max-height: 80vh;
+    max-height: 70vh;
     overflow-wrap: break-word;
     text-align: right;
     display: flex;
@@ -297,25 +318,14 @@ button:hover {
     pointer-events: none;
 }
 
-/* Gemini Fix */
+
 #logContainer p,
 #logContainer div {
     margin: 0;
     line-height: 1.3;
 }
+/* Gemini Fix log Container ^ */
 
-#slowDownMsg {
-    position: relative;
-    top: 40px;
-    text-align: center;
-    width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
-    z-index: 5;
-    color: #6E554B;
-}
-
-/* css opacity */
 .log-entry {
     transition: opacity 0.8s ease;
     transition-delay: 2.5s;
@@ -326,8 +336,9 @@ button:hover {
 .log-entry.fade-out {
     opacity: 0;
 }
+/* --------------------------------------------- */
 
-/* cursors */
+/* --- cursors --------------------------------- */
 #cursorsLayer {
     position: fixed;
     inset: 0;
@@ -342,7 +353,33 @@ button:hover {
     ;
 }
 
-/* slow down message -GEMINI */
+/* --- playerCount, forks Styling ------------------ */
+.fork {
+    max-width: 2em;
+    max-height: 2em;
+}
+
+.fork-overflow {
+    align-self: center;
+    font-weight: 400;
+    color: #6E554B;
+    font-size: 0.95em;
+    margin-right: 1em;
+}
+
+/* --- Warning Messages ----------------------------- */
+#slowDownMsg {
+    position: relative;
+    top: 40px;
+    text-align: center;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    z-index: 5;
+    color: #6E554B;
+}
+
+/* slow down message edit -GEMINI */
 #slowDownMsg {
     opacity: 0;
     pointer-events: none;
@@ -352,26 +389,9 @@ button:hover {
 #slowDownMsg.visible {
     opacity: 1;
 }
+/* ---------------------------------- */
 
-
-p {
-    font-family: "Outfit", sans-serif;
-    font-size: 0.9em;
-    color: #3C2218;
-}
-
-strong {
-    font-weight: 500;
-}
-
-li {
-    font-size: 0.8em;
-}
-
-#soundExtra {
-    font-size: 0.8em;
-}
-
+/* --- Info Box --------------------- */
 #infoBox {
     position: absolute;
     top: 85%;
@@ -435,6 +455,13 @@ li {
     color: #241611;
 }
 
+#soundExtra {
+    font-size: 0.8em;
+}
+
+/* ------------------------------------- */
+
+/* ---cursor fork tracking bottom ------ */
 .cursor-fork {
     width: 2em;
     height: 2em;
@@ -448,7 +475,9 @@ li {
     font-weight: 400;
     color: #6E554B;
 }
+/* -------------------------------------------- */
 
+/* --- Daily Cake Counter --------------------- */
 .cakeCounter {
     position: fixed;
     bottom: 80px;
@@ -467,8 +496,9 @@ li {
     font-family: "Fredoka", sans-serif;
     color: #45352F;
 }
+/* -------------------------------------------- */
 
-/* username input overlay */
+/* --- username input overlay ------------------*/
 #entryOverlay {
     position: fixed;
     inset: 0;
@@ -512,15 +542,6 @@ li {
     max-height: 100px;
 }
 
-
-h2 {
-    text-align: center;
-    font-size: 2.25em;
-    font-family: "Fredoka", sans-serif;
-    font-weight: 600;
-    color: #EDE4DD;
-}
-
 #entryOverlay.hidden {
     opacity: 0;
     pointer-events: none;
@@ -536,18 +557,10 @@ input[type=text] {
     color: #40270D;
     background-color: #EDE4DD;
 }
-
-h1,
-button,
-.cakeCounter,
-#slowDownMsg,
-#eaterCount {
-    user-select: none;
-}
-/* prevent accidental user highlight - GEMINI */
+/* -------------------------------------------- */
 
 
-/* specific sizing for mobile */
+/* ------------ Mobile Sizing ----------------- */
 
 @media (max-width: 600px) {
     /* gemini */
