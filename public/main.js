@@ -317,6 +317,12 @@ function syncCakeBite(targetBite) { // sync bite sequence for everyone, adjustme
   }
 }
 
+// Clicking Empty Plate too many times user Punishment -- GEMINI 
+let emptyPlateClicks = 0;
+let plateShakeTime = 0;
+const PLATE_SHAKE_DURATION = 0.45; // seconds
+
+// Reset Cake 
 function resetCake() {
   currentBite = 0;
 
@@ -327,6 +333,8 @@ function resetCake() {
   for (let i = 0; i < crumbs.length; i++) {
     crumbs[i].visible = false;
   }
+
+  emptyPlateClicks = 0;
 }
 
 // Different Cake Flavours
@@ -379,6 +387,9 @@ sfxBoing.volume = 0.23;
 const sfxPop = new Audio('/audio/pop.mp3');
 sfxPop.volume = 0.45;
 
+const burpSound = new Audio('/audio/burp.mp3'); // match your filename/path
+burpSound.volume = 0.48;
+
 function playSfx(audioEl) {
   if (isMuted) return;
   const clone = audioEl.cloneNode(); //overlaps bites cleanly
@@ -400,6 +411,15 @@ function checkCakeHit(event) {
   const hits = raycaster.intersectObjects(cakeGroup.children, true)
     .filter(hit => hit.object.visible && hit.object.parent?.visible !== false);
   return hits.length > 0;
+}
+
+function checkPlateHit(event) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+  raycaster.setFromCamera(pointer, camera);
+  return raycaster.intersectObjects(plateGroup.children, true).length > 0;
 }
 
 let lastCursorEmit = 0;
@@ -488,6 +508,14 @@ window.addEventListener('pointerup', (e) => { // bite progression
       }, 900); //warning message timeout
     }
     socket.emit('takeBite');
+  } else if (moveDist < 6 && currentBite >= biteChunks.length && checkPlateHit(e)) {
+    emptyPlateClicks++;
+
+    if (emptyPlateClicks >= 2) { //edit number of clicks it takes for burp animation
+      plateShakeTime = PLATE_SHAKE_DURATION;
+      playSfx(sfxPlate); // uses your existing plate sound + mute check!
+      setTimeout(() => playSfx(burpSound), 150);
+    }
   }
 });
 
@@ -537,6 +565,19 @@ function animate(now = performance.now()) {
   const orbitSpeed = Math.abs(deltaAngle) / Math.max(dt, 0.001);
   if (orbitSpeed > 0.15) {
     wobbleVel -= Math.min(orbitSpeed * 0.15, 0.9) * dt * 12;
+  }
+
+  //plate shake - GEMINI
+  if (plateShakeTime > 0) {
+    plateShakeTime = Math.max(0, plateShakeTime - dt);
+    const progress = plateShakeTime / PLATE_SHAKE_DURATION;
+    const wobble = Math.sin(plateShakeTime * 55) * 0.06 * progress;
+
+    plateGroup.rotation.z = wobble;
+    plateGroup.rotation.x = wobble * 0.5;
+  } else {
+    plateGroup.rotation.z = 0;
+    plateGroup.rotation.x = 0;
   }
 
   controls.update();
