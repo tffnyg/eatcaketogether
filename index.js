@@ -1,3 +1,8 @@
+// EAT CAKE TOGETHER 
+// Connections Lab Final Project 
+// Tiffany S. 
+
+// Intialize Express & Socket io ----------
 //Require express module and create an app object
 let express = require('express');
 const http = require('http');
@@ -8,47 +13,35 @@ const server = http.createServer(app);
 const io = new Server(server);
 
 //Define routes
-
 app.use('/', express.static('public')); //serve public folder
-
-// app.get('/', (request, response)=> {
-//     response.send("Hello");
-// });
 
 app.get('/about', (request, response) => {
     response.send("this is an about page");
 });
 
-//Tell where the server should listen
-// app.listen(3000, ()=> {
-//     console.log("app is listening at localhost:3000");
-// });
+// --- mathura's code above ^
 
-// mathura's code above ^
-let currentFlavour = 'strawberry';
+
+let currentFlavour = 'strawberry'; //default cake
 let currentBite = 0;
 const MAX_BITES = 13;
-// let userCounter = 0; - no longer needed since custom usernames are being added 
 const activeUsers = new Map();  // maps users into a table dataset
 
 const joinPrompts = ['is feeling peckish', 'wants cake', 'has sat at the table'];
 
-// Socket.io connection 
+// ------------- SOCKET IO CONNECTION ---------------
+// GEMINI⭐ Guidance Throughout 
+
 io.on('connection', (socket) => {
     console.log('a cake eater connected:', socket.id); // terminal
-    //cake counter
+    //--- cake counter
     checkDailyReset();
 
-    //online user counter
-    //userCounter++;
+    //--- online user counter
     let userName = null;
-    //activeUsers.set(socket.id, { name: userName });
     socket.emit('initState', { currentFlavour, currentBite, cakesEatenToday });
-    //io.emit('playerCount', activeUsers.size);
-    //const prompt = (joinPrompts[Math.floor(Math.random() * joinPrompts.length)]);
-    //io.emit('logEntry', userName + ' ' + prompt);
 
-    //broadcast bite sequence 
+    //---broadcast bite sequence 
     socket.on('takeBite', () => {
         if (currentBite < MAX_BITES) {
             currentBite++;
@@ -63,7 +56,7 @@ io.on('connection', (socket) => {
         }
     });
 
-    //UserName Input Popup 
+    //--- UserName Input Popup 
     socket.on('joinTable', (rawName) => {
         if (activeUsers.has(socket.id)) {
             return;
@@ -72,10 +65,10 @@ io.on('connection', (socket) => {
         activeUsers.set(socket.id, { name: userName });
         io.emit('playerCount', activeUsers.size);
         const prompt = joinPrompts[Math.floor(Math.random() * joinPrompts.length)];
-        io.emit('logEntry', userName + ' ' + prompt); //GEMINI
+        io.emit('logEntry', userName + ' ' + prompt); //GEMINI⭐
     })
 
-    //change flavour for everyone
+    //--- change flavour for everyone
     socket.on('changeFlavour', ({ flavour }) => {
         currentFlavour = flavour;
         currentBite = 0;
@@ -83,7 +76,7 @@ io.on('connection', (socket) => {
         io.emit('logEntry', userName + ' got a new slice of cake!');
     })
 
-    //cursor coordinates
+    //--- cursor coordinates
     socket.on('cursorMove', ({ x, y }) => {
         if (!activeUsers.has(socket.id)) {
             return;
@@ -100,19 +93,14 @@ io.on('connection', (socket) => {
     });
 });
 
-// server.listen(3000, () => {
-//     console.log("app is listening at localhost:3000");
-// });
 
-//Pass A, Mulitplayer State - end - 
-
-// for render hosting 
+// --- for render hosting 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
     console.log(`app is listening at port ${PORT}`);
 });
 
-// --------------------Cakes Eaten Today Counter 
+// -------------------- Cakes Eaten Today Counter 
 
 function getTodayString() {
     return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
@@ -127,6 +115,6 @@ function checkDailyReset() {
         cakesEatenToday = 0;
         lastResetDate = today;
     }
-};
+}; //end of day reset
 
 

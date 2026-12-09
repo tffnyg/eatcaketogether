@@ -1,13 +1,23 @@
+/* 
+EAT CAKE TOGETHER
+Connections Lab Final Project
+Tiffany S.
+*/
+
 /* custom cursor applies to EVERYTHING - Gemini */
-*, *::before, *::after {
-  cursor: url('/images/fork-cursor.png') 0 0, auto !important;
+*,
+*::before,
+*::after {
+    cursor: url('/images/fork-cursor.png') 0 0, auto !important;
 }
 
-body.clicking *, body.clicking *::before, body.clicking *::after {
-  cursor: url('/images/fork-cursor-click.png') 0 0, auto !important;
+body.clicking *,
+body.clicking *::before,
+body.clicking *::after {
+    cursor: url('/images/fork-cursor-click.png') 0 0, auto !important;
 }
 
-/* ---- major element styling -------------------- */
+/* ----- major element styling -------------------- */
 body {
     background-color: #FFFDED;
     overflow: hidden;
@@ -70,7 +80,9 @@ button,
 #eaterCount {
     user-select: none;
 }
+
 /* prevent accidental user highlight - GEMINI */
+
 
 /* ------------------------------------------------------- */
 
@@ -135,6 +147,7 @@ button,
     opacity: 0.4;
     /* #FFFDD0, #E3CEB3 */
 }
+
 /* --- custom background colours END ------------*/
 
 
@@ -273,7 +286,8 @@ button,
     max-width: 6em;
     vertical-align: middle;
 }
-/* gemini credit flavour dropdown styling help */
+
+/* GEMINI⭐ credit flavour dropdown styling help */
 /* --- topbar styling END ------------------------ */
 
 
@@ -305,7 +319,7 @@ button,
     bottom: 60px;
     right: 40px;
     z-index: 12;
-    max-width: 25vw;
+    max-width: 40vw;
     max-height: 70vh;
     overflow-wrap: break-word;
     text-align: right;
@@ -324,7 +338,8 @@ button,
     margin: 0;
     line-height: 1.3;
 }
-/* Gemini Fix log Container ^ */
+
+/* GEMINI⭐ Fix log Container ^ */
 
 .log-entry {
     transition: opacity 0.8s ease;
@@ -336,6 +351,7 @@ button,
 .log-entry.fade-out {
     opacity: 0;
 }
+
 /* --------------------------------------------- */
 
 /* --- cursors --------------------------------- */
@@ -379,7 +395,7 @@ button,
     color: #6E554B;
 }
 
-/* slow down message edit -GEMINI */
+/* slow down message edit - GEMINI⭐ */
 #slowDownMsg {
     opacity: 0;
     pointer-events: none;
@@ -389,6 +405,7 @@ button,
 #slowDownMsg.visible {
     opacity: 1;
 }
+
 /* ---------------------------------- */
 
 /* --- Info Box --------------------- */
@@ -407,7 +424,7 @@ button,
     overflow-y: auto;
 }
 
-/* infoBox summary/details fixes - Gemini */
+/* infoBox summary/details fixes - GEMINI⭐ */
 .info-dropdown {
     margin-bottom: 8px;
 }
@@ -415,7 +432,8 @@ button,
 .info-dropdown summary {
     display: block;
     padding: 8px 10px;
-    margin: 0 -10px; /* Keeps text aligned with your paragraphs while expanding the clickable box */
+    margin: 0 -10px;
+    /* Keeps text aligned with your paragraphs while expanding the clickable box */
     border-radius: 6px;
     user-select: none;
     transition: background-color 0.15s ease;
@@ -425,7 +443,7 @@ button,
     color: #776157;
 }
 
-/* internal info box fixes -GEMINI*/
+/* internal info box fixes -GEMINI⭐*/
 #closeInfo {
     background: none;
     padding: 4px 8px;
@@ -475,6 +493,7 @@ button,
     font-weight: 400;
     color: #6E554B;
 }
+
 /* -------------------------------------------- */
 
 /* --- Daily Cake Counter --------------------- */
@@ -496,6 +515,7 @@ button,
     font-family: "Fredoka", sans-serif;
     color: #45352F;
 }
+
 /* -------------------------------------------- */
 
 /* --- username input overlay ------------------*/
@@ -557,14 +577,16 @@ input[type=text] {
     color: #40270D;
     background-color: #EDE4DD;
 }
+
 /* -------------------------------------------- */
 
 
 /* ------------ Mobile Sizing ----------------- */
 
 @media (max-width: 600px) {
-    /* gemini */
-    #infoBox { 
+
+    /* GEMINI⭐ */
+    #infoBox {
         position: fixed;
         top: 37%;
         left: 50%;
@@ -574,5 +596,9 @@ input[type=text] {
         max-width: 360px;
         max-height: 75vh;
         padding: 22px;
+    }
+
+    #logContainer p {
+        font-size: 0.83em;
     }
 }

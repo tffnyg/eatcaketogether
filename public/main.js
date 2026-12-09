@@ -1,6 +1,12 @@
+// EAT CAKE TOGETHER 
+// Connections Lab Final Project 
+// Tiffany S. 
+
 const socket = io(); // sockets connection
 
-// ThreeJS setup, credit: Gemini 
+// ---------------------------------------------------------------------------
+// THREE JS Setup 
+// ---------------------------------------------------------------------------
 import * as THREE from 'three';
 
 //add Controls (Camera)
@@ -23,7 +29,7 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 container.appendChild(renderer.domElement);
 
-//Camera Controls, credit: Gemini
+//Camera Controls, credit: GEMINI⭐
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 0.4, 0); // Orbit around the center of the cake
 controls.enableDamping = true;   // Smooth, weighted inertia when dragging
@@ -32,7 +38,7 @@ controls.minDistance = 2.5;      // Prevent zooming inside the cake
 controls.maxDistance = 8.5;      // Prevent zooming too far away
 controls.maxPolarAngle = Math.PI / 2 - 0.05; // Stop camera from going under the table
 
-// SETUP 5. Warm Cafe Lighting - GEMINI
+// SETUP 5. Warm Cafe Lighting - GEMINI⭐
 const hemiLight = new THREE.HemisphereLight(0xFFF8E7, 0xEAD6C3, 1.65);
 scene.add(hemiLight);
 
@@ -46,15 +52,9 @@ const fillLight = new THREE.DirectionalLight(0xFFF4E4, 0.7);
 fillLight.position.set(-3.5, 2.5, -3);
 scene.add(fillLight);
 
-// // 6. Temporary Test Cube (to verify layering)
-// const testBox = new THREE.Mesh(
-//   new THREE.BoxGeometry(1, 1, 1),
-//   new THREE.MeshStandardMaterial({ color: 0xD94E5A })
-// );
-// testBox.position.y = 0.5;
-// scene.add(testBox);
-
-// ----------- CAKE FLAVOURS ------------
+// ---------------------------------------------------------------------------
+// CAKE FLAVOURS OBJECT
+// ---------------------------------------------------------------------------
 const cakeFLAVOURS = {
   strawberry: {
     sponge: 0xE6D39A,
@@ -86,8 +86,10 @@ const cakeFLAVOURS = {
   }
 }
 
-
-// -----PLATE with crumbs! Gemini updated the plate code in full ------------------
+// ---------------------------------------------------------------------------
+// PLATE + CRUMBS 
+// ----- GEMINI⭐ updated the plate code in full
+// ---------------------------------------------------------------------------
 const plateColor = 0xE0DCC8;
 const plateRimColor = cakeFLAVOURS.strawberry.plateRim;
 
@@ -118,10 +120,10 @@ outerRimMesh.position.y = 0.095;
 // --- render plate onto scene
 let plateGroup = new THREE.Group();
 plateGroup.add(plateMesh);
-plateGroup.add(outerRimMesh); // Gemini added outerRim (coloured)
+plateGroup.add(outerRimMesh); // GEMINI⭐ added outerRim (coloured)
 
 
-// CRUMBS
+// CRUMBS ***
 const crumbGeo = new THREE.DodecahedronGeometry(0.03, 0);
 let crumbColour = cakeFLAVOURS.strawberry.sponge;
 const crumbMat = new THREE.MeshStandardMaterial({ color: crumbColour, roughness: 0.9 });
@@ -142,13 +144,15 @@ for (let i = 0; i < NumofCrumbs; i++) {
 }
 
 scene.add(plateGroup);
-// ----- end PLATE + CRUMBS ----------------------------------
 
 
-// ----- CAKE BASE ------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// CAKE BASE
+// ---------------------------------------------------------------------------
 function createCakeLayer(zFront, zBack, xLeftFront, xRightFront, xLeftBack, xRightBack, height, material) {
 
-  // 1. Draw the 4 corners of the flat wedge, Gemini
+  // 1. Draw the 4 corners of the flat wedge, GEMINI⭐
   const shape = new THREE.Shape();
   shape.moveTo(xLeftFront, -zFront);
   shape.lineTo(xRightFront, -zFront);
@@ -156,16 +160,16 @@ function createCakeLayer(zFront, zBack, xLeftFront, xRightFront, xLeftBack, xRig
   shape.lineTo(xLeftBack, -zBack);
   shape.closePath();
 
-  // 2. Give the flat shape 3D thickness (height), Gemini
+  // 2. Give the flat shape 3D thickness (height), GEMINI⭐
   const geometry = new THREE.ExtrudeGeometry(shape, {
     depth: height,
     bevelEnabled: false
   });
 
-  // 3. Lay it flat on the table (by default extrusions stand up like a wall), Gemini
+  // 3. Lay it flat on the table (by default extrusions stand up like a wall), GEMINI⭐
   geometry.rotateX(-Math.PI / 2);
 
-  // 4. Combine shape + material into a Mesh (just like your plate!), Gemini
+  // 4. Combine shape + material into a Mesh (just like your plate!), GEMINI⭐
   return new THREE.Mesh(geometry, material);
 }
 
@@ -194,7 +198,7 @@ function createBitePair(zFront, zBack, xLeftFront, xRightFront, xLeftBack, xRigh
   return { topChunk, bottomChunk };
 }
 
-// Garnish toggles & berry color (easy to swap per cake flavor!), Gemini
+// Garnish toggles & berry color (easy to swap per cake flavor!), GEMINI⭐
 let hasDollop = true;
 let hasBerry = true;
 let berryColour = 0xD93848;
@@ -211,7 +215,7 @@ const biteChunks = [];
 let dollopMesh;
 let berry;
 
-// for loop to create the bite sections, Gemini Code but bulit block by block (guided)
+// for loop to create the bite sections, GEMINI⭐ Code but bulit block by block (guided)
 for (let i = 0; i < 5; i++) {
   const zFront = 1.1 - i * 0.39;
   const zBack = 1.1 - (i + 1) * 0.39;
@@ -285,24 +289,15 @@ for (let i = 0; i < 5; i++) {
 }
 // end for loop for cake layers
 
-scene.add(cakeGroup);
+scene.add(cakeGroup); //add cake to scene *** 
 // biteChunks[0].visible = false; - test bites
 
-// Eating/ Biting Cake Function
+
+// ---------------------------------------------------------------------------
+// EATING/BITE CAKE FUNCTION
+// ---------------------------------------------------------------------------
 let currentBite = 0;
-// function takeBite() {
-//   if (currentBite >= biteChunks.length) {
-//     return;
-//   }
 
-//   biteChunks[currentBite].visible = false;
-//   currentBite++;
-
-//   const crumbShow = Math.round((currentBite / biteChunks.length) * crumbs.length);
-//   for (let i = 0; i < crumbs.length; i++) {
-//     crumbs[i].visible = i < crumbShow;
-//   }
-// }
 
 function syncCakeBite(targetBite) { // sync bite sequence for everyone, adjustment - GEMINI
   currentBite = targetBite;
@@ -317,12 +312,14 @@ function syncCakeBite(targetBite) { // sync bite sequence for everyone, adjustme
   }
 }
 
-// Clicking Empty Plate too many times user Punishment -- GEMINI 
+// ---------------------------------------------------------------------------
+// Clicking Empty Plate too many times user Punishment -- GEMINI⭐ 
+// ---------------------------------------------------------------------------
 let emptyPlateClicks = 0;
 let plateShakeTime = 0;
 const PLATE_SHAKE_DURATION = 0.45; // seconds
 
-// Reset Cake 
+// Reset Cake  
 function resetCake() {
   currentBite = 0;
 
@@ -337,7 +334,7 @@ function resetCake() {
   emptyPlateClicks = 0;
 }
 
-// Different Cake Flavours
+// Apply Different Cake Flavours 
 function applyCakeFlavor(flavorKey) {
   const flavor = cakeFLAVOURS[flavorKey] || cakeFLAVOURS.strawberry; // strawberry is default
 
@@ -355,12 +352,16 @@ function applyCakeFlavor(flavorKey) {
   }
 }
 
-// Optional 1-line test (delete or comment out after testing):
-applyCakeFlavor('strawberry');
+//applyCakeFlavor('strawberry');
+// Test Cake Flavours 
 
-// ----- CAKE BUILD END ----------------------------------------------------
+// CAKE BUILD END ------------------------------------------------------------
 
-// ----- JELLY WOBBLE PHYSICS (s3-7), Gemini ----------------------------------
+
+
+// ---------------------------------------------------------------------------
+// JELLY WOBBLE PHYSICS - GEMINI⭐ 
+// ---------------------------------------------------------------------------
 let wobblePos = 0;      // Current vertical stretch/squash offset
 let wobbleVel = 0;      // Current bounce speed
 const stiffness = 220;  // Higher = snappier jiggle
@@ -374,7 +375,9 @@ const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 let isHoveringCake = false;
 
-// -------audio SFX, GEMINI
+// ---------------------------------------------------------------------------
+// AUDIO SFX - GEMINI⭐ 
+// ---------------------------------------------------------------------------
 const sfxMunch = new Audio('/audio/bite.mp3');
 sfxMunch.volume = 0.5;
 
@@ -396,10 +399,12 @@ function playSfx(audioEl) {
   clone.volume = audioEl.volume;
   clone.play().catch(() => { });
 }
-// -------audio SFX end 
+// AUDIO SFX END ------------------------------------------------------------
 
 
-//------------------CAKE EVENTS -----------------
+// ---------------------------------------------------------------------------
+// CAKE EVENTS
+// ---------------------------------------------------------------------------
 
 function checkCakeHit(event) {
   const rect = renderer.domElement.getBoundingClientRect();
@@ -438,9 +443,9 @@ window.addEventListener('pointermove', (e) => {
   }
   isHoveringCake = hovering;
   document.body.style.cursor = hovering
-  ? "url('/images/fork-cursor.png') 0 0, pointer"
-  : "url('/images/fork-cursor.png') 0 0, auto";
-// custom cursor insurance 
+    ? "url('/images/fork-cursor.png') 0 0, pointer"
+    : "url('/images/fork-cursor.png') 0 0, auto";
+  // custom cursor insurance 
 
   const now = performance.now();
   if (now - lastCursorEmit > 40) {
@@ -464,13 +469,6 @@ window.addEventListener('pointerdown', (e) => {
   }
 });
 
-// window.addEventListener('pointerup', (e) => {
-//   const moveDist = Math.hypot(e.clientX - downX, e.clientY - downY);
-//   if (moveDist < 6 && checkCakeHit(e)) {
-//     console.log('Bite!');
-//     takeBite();
-//   }
-// });
 
 let biteTimestamps = [];
 let slowDownTimer = null;
@@ -519,7 +517,7 @@ window.addEventListener('pointerup', (e) => { // bite progression
   }
 });
 
-//custom cursor event listeners - GEMINI
+//custom cursor event listeners - GEMINI⭐
 window.addEventListener('pointerdown', () => document.body.classList.add('clicking'));
 window.addEventListener('pointerup', () => document.body.classList.remove('clicking'));
 
@@ -538,7 +536,7 @@ function animate(now = performance.now()) {
   requestAnimationFrame(animate);
   // testBox.rotation.y += 0.01;
 
-  //JELLY PHYSICS ANIMATION, Gemini
+  //-----JELLY PHYSICS ANIMATION, GEMINI⭐ ------
   // Cap dt at 0.05s so switching browser tabs never explodes the spring
   const dt = Math.min((now - lastTime) / 1000, 0.05);
   lastTime = now;
@@ -553,7 +551,7 @@ function animate(now = performance.now()) {
   const scaleXZ = 1 - wobblePos * 0.45;
   cakeGroup.scale.set(scaleXZ, scaleY, scaleXZ);
 
-  //JELLY PHYSICS ANIMATION - Camera Orbit, Gemini 
+  //JELLY PHYSICS ANIMATION - Camera Orbit, GEMINI ⭐
   // Subtle jiggle when orbiting the camera around the plate
   const currentAzimuth = controls.getAzimuthalAngle();
   let deltaAngle = currentAzimuth - lastAzimuth;
@@ -567,7 +565,7 @@ function animate(now = performance.now()) {
     wobbleVel -= Math.min(orbitSpeed * 0.15, 0.9) * dt * 12;
   }
 
-  //plate shake - GEMINI
+  //PLATE SHAKE - GEMINI⭐
   if (plateShakeTime > 0) {
     plateShakeTime = Math.max(0, plateShakeTime - dt);
     const progress = plateShakeTime / PLATE_SHAKE_DURATION;
@@ -584,18 +582,20 @@ function animate(now = performance.now()) {
   renderer.render(scene, camera);
 }
 animate();
+// -------------------------------THREE JS SECTION, END, Guidance Credit: GEMINI⭐--------------------------------
+// ---------------------------------------------------------------------------------------------------------------
 
-// ThreeJS setup, credit: Gemini END
 
-// ----------------------------------------------THREE JS SECTION, END -------------------------------------------
-// menu buttons 
 
+// ---------------------------------------------------------------------------
+// MENU BUTTONS
+// ---------------------------------------------------------------------------
 document.getElementById('reset').addEventListener('click', () => {
   const activeFlavor = document.querySelector('.flavourBTN.active')?.dataset.flavour || 'strawberry';
   socket.emit('changeFlavour', { flavour: activeFlavor });
 });
 
-// Gemini Credit - top menu toggle flavours/ guidance for info box 
+// GEMINI⭐ Credit - top menu toggle flavours/ guidance for info box 
 const cakeTypeBtn = document.getElementById('cakeType');
 const flavorOptions = document.getElementById('flavours');
 
@@ -641,18 +641,18 @@ closeInfoBtn.addEventListener('click', () => { // adjusted to just the close but
   infoContent.classList.add('hidden');
   infoBtn.classList.remove('open');
 })
+// MENU BUTTONS ENDS ----------------------------------------------
 
-
-//menu buttons ENDS
-
-//highlight the same flavour button for everyone - GEMINI
+//highlight the same flavour button for everyone - GEMINI⭐
 function highlightFlavourButton(flavorKey) {
   for (let j = 0; j < flavourButtons.length; j++) {
     flavourButtons[j].classList.toggle('active', flavourButtons[j].dataset.flavour === flavorKey);
   }
 }
 
-// -----------------------------------------socket Listeners - GEMINI
+// ---------------------------------------------------------------------------
+// SOCKET LISTENERS - GEMINI⭐
+// ---------------------------------------------------------------------------
 const logContainer = document.getElementById('logContainer');
 const eaterCountCont = document.getElementById('eaterCount');
 const cursorsLayer = document.getElementById('cursorsLayer');
@@ -660,7 +660,7 @@ const remoteCursors = new Map();
 const cakesEatenTodayNUM = document.getElementById('cakesTodayCount');
 let latestPlayerCount = 0;
 
-// 1 & 2 & 4. Fading activity logs
+// Activity Log + Fading Messages
 socket.on('logEntry', (message) => {
   const entry = document.createElement('p');
   entry.className = 'log-entry';
@@ -672,25 +672,17 @@ socket.on('logEntry', (message) => {
   setTimeout(() => entry.remove(), 3500);
 });
 
-// 3. Active cake eater count -- fork generator
+// --- Active Cake Eater Count + Fork Generator ---------
 socket.on('playerCount', (count) => {
   latestPlayerCount = count;
   renderForks(latestPlayerCount);
-  // eaterCountCont.innerHTML = ''; //wipe forks clean 
-  // // eaterCountText.textContent = `${count} active cake ${count === 1 ? 'eater' : 'eaters'}`;
-  // for (let i = 0; i < count; i++) {
-  //   const forkI = document.createElement('img');
-  //   forkI.src = '/images/forkICON.png';
-  //   forkI.alt = 'cake eater';
-  //   forkI.classList.add('fork');
-  //   eaterCountCont.appendChild(forkI);
-  // }
 });
 
 function renderForks(count) {
   let maxForks;
   eaterCountCont.innerHTML = ''; //wipe forks clean 
 
+  //forks shown per window size
   if (window.innerWidth < 600) {
     maxForks = 3; // mobile 
   } else if (window.innerWidth >= 600 && window.innerWidth <= 1000) { //tablet
@@ -709,7 +701,7 @@ function renderForks(count) {
     eaterCountCont.appendChild(forkI);
   };
 
-  if (count > maxForks) { //if there is overflow add text - GEMINI
+  if (count > maxForks) { //if there is overflow add text - GEMINI⭐
     const extra = count - maxForks;
     const extraBadge = document.createElement('span');
 
@@ -720,9 +712,10 @@ function renderForks(count) {
 
 }
 
-window.addEventListener('resize', () => renderForks(latestPlayerCount)); // resize forks - GEMINI
+window.addEventListener('resize', () => renderForks(latestPlayerCount)); // resize forks - GEMINI⭐
+// --- Active Cake Eater Count + Fork Generator ENDS ---------
 
-// 5. Initial sync for late joiners
+// Initial sync for late joiners
 socket.on('initState', ({ currentFlavour, currentBite: serverBite, cakesEatenToday }) => {
   applyCakeFlavor(currentFlavour);
   highlightFlavourButton(currentFlavour);
@@ -730,7 +723,7 @@ socket.on('initState', ({ currentFlavour, currentBite: serverBite, cakesEatenTod
   cakesEatenTodayNUM.textContent = cakesEatenToday;
 });
 
-//Cake Count Update 
+// Cake Count Update 
 socket.on('cakesTodayUpdate', (count) => {
   cakesEatenTodayNUM.textContent = count;
 });
@@ -743,7 +736,7 @@ socket.on('cakeBitten', ({ currentBite: serverBite }) => {
   playSfx(sfxMunch); //sound effect
 });
 
-// 2 & 5. Shared flavor change / reset
+// Shared flavor change / reset
 socket.on('cakeReset', ({ currentFlavour }) => {
   applyCakeFlavor(currentFlavour);
   highlightFlavourButton(currentFlavour);
@@ -755,7 +748,7 @@ socket.on('cakeReset', ({ currentFlavour }) => {
   setTimeout(() => playSfx(sfxPop), 120);
 });
 
-// 7. Shared remote cursors
+// Shared remote cursors
 socket.on('remoteCursor', ({ id, name, x, y }) => {
   let cursorEl = remoteCursors.get(id);
   if (!cursorEl) {
@@ -777,7 +770,7 @@ socket.on('cursorRemove', (id) => {
   }
 });
 
-// mute button, GEMINI
+// mute button, GEMINI⭐
 const muteBtn = document.getElementById('audio');
 const soundOnIcon = document.getElementById('soundOnIcon');
 const soundOffIcon = document.getElementById('soundOffIcon');
@@ -791,12 +784,12 @@ muteBtn.addEventListener('click', () => {
   soundOffIcon.classList.toggle('hidden', !isMuted);
 });
 
-// username input card - Gemini Guidance 
+// username input card - GEMINI⭐ Guidance 
 let EO = document.getElementById("entryOverlay");
 let UNI = document.getElementById("UserNameInput");
 let SN = document.getElementById("submitName");
 
-// ------------- audio variables, GEMINI 
+// ------------- Audio Variables, GEMINI⭐
 const cafeAmbience = new Audio('/audio/cafe_ambiance.mp3');
 cafeAmbience.loop = true;
 cafeAmbience.volume = 0.09;
@@ -807,10 +800,10 @@ cafeLofi.volume = 0.18;
 
 let isMuted = false;
 let hasEnteredTable = false;
-// ---- audio varibles end 
+// ------------- Audio Varibles END
 
 function joinTable() {
-  const playerName = UNI.value.trim() || 'cake lover'; // GEMINI
+  const playerName = UNI.value.trim() || 'cake lover'; // GEMINI⭐
 
   if (EO.classList.contains('hidden')) {
     return;
