@@ -73,7 +73,7 @@ io.on('connection', (socket) => {
         currentFlavour = flavour;
         currentBite = 0;
         io.emit('cakeReset', { currentFlavour, currentBite });
-        io.emit('logEntry', userName + ' got a new slice of cake!');
+        io.emit('logEntry', (userName || 'Someone') + ' got a new slice of cake!');
     })
 
     //--- cursor coordinates
@@ -81,7 +81,7 @@ io.on('connection', (socket) => {
         if (!activeUsers.has(socket.id)) {
             return;
         } // if no userid, cursor coordinates is not projected
-        socket.broadcast.emit('remoteCursor', { id: socket.id, name: userName, x, y });
+        socket.volatile.broadcast.emit('remoteCursor', { id: socket.id, name: userName, x, y }); //swap to .volatile
     })
 
     socket.on('disconnect', () => {
@@ -104,7 +104,7 @@ server.listen(PORT, () => {
 
 function getTodayString() {
     return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
-}
+};
 
 let cakesEatenToday = 0;
 let lastResetDate = getTodayString();

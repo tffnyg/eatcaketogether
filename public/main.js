@@ -2,7 +2,7 @@
 // Connections Lab Final Project 
 // Tiffany S. 
 
-const socket = io(); // sockets connection
+const socket = io({ transports: ['websocket'] }); // sockets connection
 
 // ---------------------------------------------------------------------------
 // THREE JS Setup 
@@ -429,6 +429,8 @@ function checkPlateHit(event) {
 
 let lastCursorEmit = 0;
 let lastBoingTime = 0; // <-- Move outside pointermove so it remembers the timestamp!
+let lastEmitX = -1;
+let lastEmitY = -1; //GEMINI
 
 window.addEventListener('pointermove', (e) => {
   const hovering = checkCakeHit(e);
@@ -448,12 +450,16 @@ window.addEventListener('pointermove', (e) => {
   // custom cursor insurance 
 
   const now = performance.now();
-  if (now - lastCursorEmit > 40) {
-    lastCursorEmit = now;
-    socket.emit('cursorMove', {
-      x: e.clientX / window.innerWidth,
-      y: e.clientY / window.innerHeight
-    });
+  if (now - lastCursorEmit > 80) { //changed from 40 to 80 to reduce cursor packet rate -GEMINI
+    const normX = +(e.clientX / window.innerWidth).toFixed(3);
+    const normY = +(e.clientY / window.innerHeight).toFixed(3);
+
+    if (normX !== lastEmitX || normY !== lastEmitY) {
+      lastCursorEmit = now;
+      lastEmitX = normX;
+      lastEmitY = normY;
+      socket.volatile.emit('cursorMove', { x: normX, y: normY }); //prevent queueing stale frames - GEMINI
+    }
   }
 });
 

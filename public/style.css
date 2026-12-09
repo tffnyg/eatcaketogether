@@ -365,6 +365,7 @@ button,
 .remote-cursor {
     position: absolute;
     transform: translate(-50%, -50%);
+    transition: left 0.1s linear, top 0.1s linear; /*+GEMINI*/
     pointer-events: none;
     ;
 }
