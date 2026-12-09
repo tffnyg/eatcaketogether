@@ -758,7 +758,7 @@ let SN = document.getElementById("submitName");
 // ------------- audio variables, GEMINI 
 const cafeAmbience = new Audio('/audio/cafe_ambiance.mp3');
 cafeAmbience.loop = true;
-cafeAmbience.volume = 0.10;
+cafeAmbience.volume = 0.09;
 
 const cafeLofi = new Audio('/audio/cafe-lofi.mp3');
 cafeLofi.loop = true;
